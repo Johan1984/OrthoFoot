@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthopaedic Footwear Clinical Assessment — Job Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #1B3A6B;
+  --teal:  #1F7A8C;
+  --teal2: #2A9DB5;
+  --green: #1A6B3A;
+  --amber: #C07A00;
+  --red:   #9B2020;
+  --slate: #4E6E8E;
+  --lgrey: #EBF2F7;
+  --mgrey: #C5D8E8;
+  --dgrey: #2D2D2D;
+  --body:  #F4F7FA;
+  --white: #FFFFFF;
+  --border:#CBD8E6;
+  --font-display:'DM Serif Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);background:var(--body);color:var(--dgrey);min-height:100vh;}
+
+/* HEADER */
+.site-header{background:var(--navy);padding:18px 36px;display:flex;align-items:center;gap:20px;border-bottom:4px solid var(--teal);position:sticky;top:0;z-index:200;}
+.header-logo{font-family:var(--font-display);font-size:1.45rem;color:white;line-height:1.1;}
+.header-logo span{color:var(--teal2);font-style:italic;}
+.header-subtitle{font-family:var(--font-mono);font-size:0.68rem;color:#8BADC8;letter-spacing:.08em;text-transform:uppercase;margin-top:3px;}
+.header-badge{margin-left:auto;background:var(--teal);color:white;font-family:var(--font-mono);font-size:.64rem;padding:4px 12px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;}
+
+/* TABS */
+.tabs{display:flex;background:var(--navy);padding:0 36px;gap:2px;border-bottom:3px solid var(--teal);}
+.tab{padding:12px 20px;cursor:pointer;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8BADC8;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;white-space:nowrap;}
+.tab:hover{color:white;}
+.tab.active{color:var(--teal2);border-bottom-color:var(--teal2);}
+
+/* LAYOUT */
+.main-container{max-width:1060px;margin:0 auto;padding:28px 20px 90px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* FORM SECTIONS */
+.form-section{background:white;border:1px solid var(--border);border-radius:8px;margin-bottom:18px;overflow:hidden;}
+.section-header{background:var(--navy);color:white;padding:12px 20px;font-family:var(--font-mono);font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.section-header .num{background:var(--teal);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;flex-shrink:0;}
+.section-sub{background:var(--teal);color:white;padding:8px 20px;font-family:var(--font-mono);font-size:.67rem;letter-spacing:.06em;text-transform:uppercase;}
+.section-body{padding:20px;}
+
+/* FORM GRID */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.form-grid-2{grid-template-columns:repeat(2,1fr);}
+.form-grid-3{grid-template-columns:repeat(3,1fr);}
+.form-grid-4{grid-template-columns:repeat(4,1fr);}
+.span-2{grid-column:span 2;}
+.span-3{grid-column:span 3;}
+.span-4{grid-column:span 4;}
+
+@media(max-width:720px){
+  .form-grid,.form-grid-2,.form-grid-3,.form-grid-4{grid-template-columns:1fr;}
+  .span-2,.span-3,.span-4{grid-column:span 1;}
+  .tabs{padding:0 8px;overflow-x:auto;}
+  .site-header{padding:12px 14px;}
+  .main-container{padding:14px 10px 80px;}
+}
+
+/* FIELD */
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:.7rem;font-family:var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--slate);font-weight:600;}
+.field-hint{font-size:.78rem;color:#5a7a8a;font-style:italic;line-height:1.45;margin-top:3px;margin-bottom:5px;}
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="email"],
+.field select,
+.field textarea{border:1.5px solid var(--border);border-radius:5px;padding:9px 12px;font-family:var(--font-body);font-size:.87rem;color:var(--dgrey);background:#FAFCFE;transition:border-color .2s,box-shadow .2s;width:100%;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,122,140,.12);background:white;}
+.field textarea{resize:vertical;min-height:68px;}
+
+/* SELECT WITH EXPLANATION */
+.select-option-hint{font-size:.74rem;color:#888;margin-top:4px;font-style:italic;}
+
+/* BILATERAL TABLE */
+.bilateral-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+.bilateral-table th{background:var(--lgrey);padding:8px 12px;text-align:left;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);border:1px solid var(--border);}
+.bilateral-table td{padding:6px 8px;border:1px solid var(--border);vertical-align:top;}
+.bilateral-table tr:nth-child(even) td:not(.meas-label){background:#FAFCFE;}
+.bilateral-table .meas-label{background:#EDF3F8;font-weight:600;color:var(--navy);font-size:.79rem;width:42%;}
+.bilateral-table .meas-hint{font-size:.7rem;color:var(--slate);font-style:italic;margin-top:3px;font-weight:400;line-height:1.35;}
+.bilateral-table input[type="number"],
+.bilateral-table input[type="text"]{width:100%;border:1.5px solid var(--border);border-radius:4px;padding:6px 8px;font-family:var(--font-mono);font-size:.82rem;background:white;}
+.bilateral-table input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(31,122,140,.12);}
+.bilateral-table select{width:100%;border:1.5px solid var(--border);border-radius:4px;padding:6px 8px;font-family:var(--font-body);font-size:.82rem;}
+
+/* CHECK GROUP */
+.check-label-main{font-size:.7rem;font-family:var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:6px;display:block;}
+.check-group{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 0;}
+.check-group label{display:flex;align-items:flex-start;gap:7px;font-size:.82rem;cursor:pointer;color:var(--dgrey);font-weight:400;line-height:1.4;}
+.check-group input[type="checkbox"]{width:15px;height:15px;accent-color:var(--teal);cursor:pointer;flex-shrink:0;margin-top:2px;}
+.check-item-hint{font-size:.71rem;color:var(--slate);font-style:italic;display:block;margin-top:1px;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:18px 0;}
+
+/* PROGRESS */
+.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:22px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:2px;transition:width .4s ease;}
+
+/* BUTTONS */
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.btn{padding:11px 26px;border:none;border-radius:6px;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--navy);color:white;}
+.btn-primary:hover{background:#253F7A;box-shadow:0 4px 12px rgba(27,58,107,.3);transform:translateY(-1px);}
+.btn-secondary{background:var(--teal);color:white;}
+.btn-secondary:hover{background:#197082;transform:translateY(-1px);}
+.btn-outline{background:white;color:var(--navy);border:2px solid var(--navy);}
+.btn-outline:hover{background:var(--lgrey);}
+.btn-green{background:var(--green);color:white;}
+.btn-green:hover{background:#145530;transform:translateY(-1px);}
+
+/* JOB CARD */
+#jobcard-output{display:none;background:white;border:2px solid var(--navy);border-radius:8px;overflow:hidden;}
+.jc-header{background:var(--navy);color:white;padding:22px 28px;}
+.jc-title{font-family:var(--font-display);font-size:1.65rem;margin-bottom:4px;}
+.jc-meta{font-family:var(--font-mono);font-size:.68rem;color:#8BADC8;letter-spacing:.05em;}
+.jc-body{padding:24px 28px;}
+.jc-section{margin-bottom:20px;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.jc-section-title{background:var(--navy);color:white;padding:8px 16px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;}
+.jc-section-body{padding:12px 16px;}
+.jc-row{display:flex;gap:0;border-bottom:1px solid var(--lgrey);}
+.jc-row:last-child{border-bottom:none;}
+.jc-key{min-width:210px;font-size:.72rem;font-weight:600;color:var(--navy);padding:7px 12px 7px 0;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.04em;}
+.jc-val{flex:1;font-size:.84rem;color:var(--dgrey);padding:7px 0;line-height:1.4;}
+.flag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.flag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:4px;font-size:.71rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.04em;}
+.flag-critical{background:#FDEAEA;color:var(--red);border:1px solid #F5BCBC;}
+.flag-warning{background:#FFF8E6;color:var(--amber);border:1px solid #F0D88A;}
+.flag-info{background:#E8F2FA;color:var(--navy);border:1px solid var(--mgrey);}
+.critical-box{background:#FDEAEA;border:2px solid var(--red);border-radius:6px;padding:12px 16px;margin-bottom:16px;}
+.critical-box h4{font-family:var(--font-mono);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
+.critical-box p{font-size:.82rem;color:#6B1A1A;line-height:1.5;}
+.instructions-block{background:#F0F8FA;border:1.5px solid var(--teal);border-radius:6px;padding:16px 20px;margin-top:16px;}
+.instructions-block h4{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.instr-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--lgrey);font-size:.83rem;line-height:1.45;}
+.instr-item:last-child{border-bottom:none;}
+.instr-arrow{color:var(--teal);font-weight:700;flex-shrink:0;}
+
+/* SVG diagram */
+.diagram-wrap{margin-top:20px;padding:20px;background:var(--lgrey);border-radius:8px;text-align:center;}
+.diagram-wrap h4{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;}
+.diagram-wrap svg{max-width:100%;height:auto;}
+
+@media print{
+  .site-header,.tabs,#assessment-tab,#measurements-tab,#prescription-tab,.actions{display:none!important;}
+  body{background:white;}
+  #jobcard-output{display:block!important;border:none;}
+  .jc-header,.jc-section-title{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .flag,.instructions-block,.critical-box,.diagram-wrap{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+.calc-field{background:#EDF3F8!important;color:var(--teal)!important;font-weight:600;font-family:var(--font-mono)!important;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="header-logo">Ortho<span>Foot</span> Clinical</div>
+    <div class="header-subtitle">Assessment → Job Card Generator</div>
+  </div>
+  <div class="header-badge">WC O&P Centre</div>
+</header>
+
+<nav class="tabs">
+  <div class="tab active"      onclick="switchTab('assessment')">01 — Assessment</div>
+  <div class="tab"             onclick="switchTab('measurements')">02 — Measurements</div>
+  <div class="tab"             onclick="switchTab('prescription')">03 — Prescription</div>
+  <div class="tab"             onclick="switchTab('jobcard')">04 — Job Card</div>
+</nav>
+
+<div class="main-container">
+
+<!-- ═══════════ TAB 1 — ASSESSMENT ═══════════ -->
+<div id="assessment-tab" class="tab-panel active">
+<div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+
+<!-- 1. Patient Info -->
+<div class="form-section">
+  <div class="section-header"><span class="num">1</span>Patient Information</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-3">
+      <div class="field span-2">
+        <label>Full Name</label>
+        <p class="field-hint">Patient's surname and first name. This will appear on the printed job card that goes to the bootmaker.</p>
+        <input type="text" id="pt_name" placeholder="Surname, First name">
+      </div>
+      <div class="field">
+        <label>Date of Assessment</label>
+        <p class="field-hint">Today's date — the date you are filling in this form.</p>
+        <input type="text" id="pt_date" placeholder="DD/MM/YYYY">
+      </div>
+      <div class="field">
+        <label>Job Card Number</label>
+        <p class="field-hint">Your own reference number for this job. You can use any system you like, e.g. JC-2024-001 or the patient file number.</p>
+        <input type="text" id="jc_number" placeholder="e.g. JC-2024-001">
+      </div>
+      <div class="field">
+        <label>Date of Birth</label>
+        <p class="field-hint">Patient's date of birth — helps identify the correct patient and tracks age-related considerations.</p>
+        <input type="text" id="pt_dob" placeholder="DD/MM/YYYY">
+      </div>
+      <div class="field">
+        <label>File / Patient Number</label>
+        <p class="field-hint">The hospital or clinic patient number from your records system.</p>
+        <input type="text" id="pt_file" placeholder="Hospital / clinic number">
+      </div>
+      <div class="field span-2">
+        <label>Referring Department or Practitioner</label>
+        <p class="field-hint">Who sent this patient to you? For example: Orthopaedic Surgeon — Dr Smith, or Podiatry Department. This helps you track referral pathways.</p>
+        <input type="text" id="pt_ref" placeholder="e.g. Orthopaedic Surgery — Dr Smith">
+      </div>
+      <div class="field">
+        <label>Your Name &amp; HPCSA Registration</label>
+        <p class="field-hint">Your name and registration number as the prescribing Orthotist Prosthetist. This is a medico-legal requirement on every job card.</p>
+        <input type="text" id="pt_clinician" placeholder="Name — HPCSA Reg. No.">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Medical Background -->
+<div class="form-section">
+  <div class="section-header"><span class="num">2</span>Medical Background</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-2">
+      <div class="field span-2">
+        <label>Primary Diagnosis</label>
+        <p class="field-hint">The main medical condition that is the reason for the orthopaedic footwear. For example: "Diabetic peripheral neuropathy", "Rheumatoid arthritis", "Right limb length discrepancy", "Hallux valgus with secondary toe deformity", or "Cerebral palsy — right hemiplegia". Copy this from the referral letter if available.</p>
+        <input type="text" id="hx_primary" placeholder="e.g. Type 2 Diabetes with peripheral neuropathy">
+      </div>
+      <div class="field span-2">
+        <label>Other Conditions (comorbidities)</label>
+        <p class="field-hint">Any other medical conditions the patient has that might affect footwear choice. For example: hypertension, kidney disease, previous foot surgery, poor vision, or limited hand function. These affect what materials and fastenings you choose.</p>
+        <input type="text" id="hx_secondary" placeholder="e.g. Hypertension, previous right 1st metatarsal surgery">
+      </div>
+      <div class="field">
+        <label>Relevant Surgical History</label>
+        <p class="field-hint">Any operations on the feet, ankles, or lower legs. For example: "Bunionectomy right 2019", "Below-knee amputation left 2021", "Ankle fusion right". Surgery changes the shape of the foot significantly and must be communicated to the bootmaker.</p>
+        <textarea id="hx_surgery" placeholder="e.g. Right bunionectomy 2019, no complications"></textarea>
+      </div>
+      <div class="field">
+        <label>Allergies (materials)</label>
+        <p class="field-hint">Is the patient allergic to any materials commonly used in shoes? The most important ones to check: chrome-tanned leather (common in shoe uppers), latex, certain dyes or adhesives. If in doubt, ask the patient if they have had reactions to shoes or plasters before. Write "None known" if nothing is reported.</p>
+        <input type="text" id="hx_allergies" placeholder="e.g. Chrome tanned leather allergy — use vegetable tanned only">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <span class="check-label-main">Tick all conditions that apply to this patient</span>
+    <p class="field-hint" style="margin-bottom:12px;">These flags are critical — they directly determine how the shoe must be constructed. A diabetic patient with neuropathy, for example, requires a completely different specification to a patient with a simple limb length discrepancy. Tick everything that applies.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_dm" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Diabetes</strong>
+          <span class="check-item-hint">The single most important flag. Diabetic feet can lose sensation and blood supply — a poorly fitted shoe can cause ulceration that the patient cannot feel, which can lead to amputation. Everything about the shoe construction changes with this flag.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_neuro" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Neuropathy (reduced or absent sensation in the feet)</strong>
+          <span class="check-item-hint">The patient cannot feel pain or pressure properly. They will not be able to tell you if the shoe is rubbing or causing damage until the damage is already done. Shoe interior must be completely smooth — no seams, no ridges, no hard toe puff.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_ulcer" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Active or Previous Foot Ulcer</strong>
+          <span class="check-item-hint">An open wound or a history of wounds on the foot. The shoe must offload pressure completely from the wound site. This is the highest-priority clinical situation.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_pvd" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Poor Circulation (peripheral vascular disease)</strong>
+          <span class="check-item-hint">The blood supply to the foot is reduced. Any pressure or friction from the shoe is much more dangerous because the skin cannot heal well. The shoe must be exceptionally well-fitted and soft.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_ra" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Rheumatoid Arthritis</strong>
+          <span class="check-item-hint">An inflammatory joint condition that commonly causes significant foot deformity — bunions, clawed toes, forefoot widening, and painful joints. The foot shape changes over time, and footwear needs to accommodate these changes without creating pressure.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_oedema" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Swollen Feet / Ankles (oedema)</strong>
+          <span class="check-item-hint">The foot and ankle regularly swell, often in the afternoon or evening. This means the foot is larger at the end of the day than in the morning. Measurements should ideally be taken at the time of day when swelling is worst. The shoe must have enough volume and an adjustable fastening to cope with daily size changes.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_burns" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Burn Scars or Skin Grafts on the Foot / Lower Leg</strong>
+          <span class="check-item-hint">Scar tissue and grafted skin are fragile, have no sweat glands, and are much less tolerant of pressure and friction than normal skin. The shoe interior must be exceptionally smooth and soft.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_neuromusc" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Neurological Condition (stroke, CP, MS, spina bifida, post-polio)</strong>
+          <span class="check-item-hint">Conditions affecting muscle control and balance. These often cause the foot to be held in an abnormal position (e.g. dropped foot, spastic equinus). The shoe must be designed around the fixed foot position, not to correct it.</span>
+        </span>
+      </label>
+      <label class="check-group" style="align-items:flex-start;">
+        <input type="checkbox" id="flag_amp" onchange="updateFlags()" style="margin-top:3px;">
+        <span>
+          <strong>Partial or Full Foot Amputation</strong>
+          <span class="check-item-hint">Part of the foot has been removed. The remaining stump must be accommodated and protected, and the missing part must be replaced with a prosthetic filler to restore the push-off function of the shoe.</span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Skin & Wound Observation -->
+<div class="form-section">
+  <div class="section-header"><span class="num">3</span>Skin &amp; Wound Observation</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:16px;"><strong>This is what you observe visually when looking at the patient's foot</strong> — you are not diagnosing or treating wounds, but recording what you can see, because it directly affects what type of shoe lining and interior you will specify for the bootmaker.</p>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Skin Condition (overall)</label>
+        <p class="field-hint">Look at the skin on top of the foot, between the toes, and on the sole. Choose the description that best matches what you see.</p>
+        <select id="skin_quality">
+          <option value="">— Choose the best match —</option>
+          <option value="Normal">Normal — healthy, intact skin</option>
+          <option value="Dry and cracked">Dry and cracked (fissured) — common in diabetics; cracks can become entry points for infection</option>
+          <option value="Thin and fragile">Thin and fragile (atrophic) — skin looks almost transparent, tears easily; common in elderly and vascular patients</option>
+          <option value="Scarred or grafted">Scarred or grafted — previous surgery or burn scars; this skin needs extra protection</option>
+          <option value="Swollen and shiny">Swollen and shiny — sign of fluid retention or infection; note the location</option>
+          <option value="Eczema or psoriasis">Eczema or psoriasis — inflammatory skin condition; some shoe dyes and adhesives may cause a reaction</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Callus (hard skin build-up)</label>
+        <p class="field-hint">Callus is thick, hard skin that builds up at pressure points — usually under the ball of the foot, on the heel, or over bent toes. It tells you exactly where the shoe is pressing too hard. Record where you see it. In neuropathic patients, callus under the foot is a warning sign of high pressure that the patient cannot feel.</p>
+        <input type="text" id="callus" placeholder="e.g. Thick callus under right 2nd and 3rd metatarsal heads; left heel callus">
+      </div>
+      <div class="field">
+        <label>Ulcers or Open Wounds</label>
+        <p class="field-hint">Is there an open wound anywhere on the foot? Even a small one is significant. Record the location (e.g. "sole of right foot under the big toe joint") and whether it appears to be healing, stable, or worsening. You do not need to measure or dress it — just note what you see. This is critical information for the bootmaker — the shoe must completely offload that area.</p>
+        <select id="ulcer_status" onchange="updateFlags()">
+          <option value="None visible">None visible</option>
+          <option value="Previous ulcer (healed)">Previous ulcer (now healed) — know the scar site, avoid pressure there</option>
+          <option value="Active ulcer present">Active ulcer present — HIGH PRIORITY: must be offloaded completely</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ulcer / Wound Location (if present)</label>
+        <p class="field-hint">Where exactly is the wound? Be as specific as you can — e.g. "Under the right 1st metatarsal head (ball of foot behind the big toe)", or "On the tip of the left 2nd toe". This tells the bootmaker where to put padding cutouts or pressure relief.</p>
+        <input type="text" id="ulcer_detail" placeholder="e.g. Plantar surface, right 1st metatarsal head">
+      </div>
+      <div class="field">
+        <label>Nail Condition</label>
+        <p class="field-hint">Look at the toenails. Thickened, curved, or ingrowing nails can make it harder to fit a shoe properly, because they add height and volume at the toe tips. Fungal nails (thickened, yellow-brown, crumbling) are common in diabetic patients.</p>
+        <select id="nail_condition">
+          <option value="Normal">Normal</option>
+          <option value="Thickened (fungal)">Thickened — fungal infection; adds height at the toe tip</option>
+          <option value="Ingrowing">Ingrowing — the nail edge is growing into the skin; extra toe box width needed</option>
+          <option value="Absent">Absent — nail removed or lost</option>
+          <option value="Ridged or dystrophic">Ridged or abnormally shaped</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Additional Skin Notes</label>
+        <p class="field-hint">Anything else you notice about the skin that is relevant — for example: red pressure marks from the current shoe, blisters, areas that have recently broken down, or skin that looks infected (red, warm, swollen, with discharge).</p>
+        <textarea id="skin_notes" placeholder="e.g. Red pressure mark on right 5th toe from current shoe upper seam"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Foot Shape -->
+<div class="form-section">
+  <div class="section-header"><span class="num">4</span>Foot Shape &amp; Deformity</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:16px;">Look at the patient's bare feet from the front, side, and back while they are <strong>standing</strong>. This is what you are assessing — not diagnosing, just observing and recording the shape. Each of these findings tells you something specific about how the shoe must be built. Explanations are provided under each row.</p>
+    <table class="bilateral-table">
+      <thead><tr><th>What you are assessing</th><th>Right Foot</th><th>Left Foot</th></tr></thead>
+      <tbody>
+
+        <tr>
+          <td class="meas-label">
+            Arch height (the curve on the inside of the foot)
+            <div class="meas-hint">Look at the inside edge of the foot from the side while the patient stands. Is there a visible gap between the floor and the foot (normal arch), does the whole inner edge touch the floor (flat foot), or is the arch very high and rigid (cavus foot)?</div>
+          </td>
+          <td>
+            <select id="arch_r" onchange="updateFlags()">
+              <option value="Neutral">Neutral — normal arch height</option>
+              <option value="Pes Planus">Flat foot (pes planus) — inner edge touches the floor</option>
+              <option value="Pes Cavus">Very high arch (pes cavus) — rigid, exaggerated inner curve</option>
+            </select>
+          </td>
+          <td>
+            <select id="arch_l" onchange="updateFlags()">
+              <option value="Neutral">Neutral — normal arch height</option>
+              <option value="Pes Planus">Flat foot (pes planus) — inner edge touches the floor</option>
+              <option value="Pes Cavus">Very high arch (pes cavus) — rigid, exaggerated inner curve</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Heel position (looking from behind)
+            <div class="meas-hint">Stand behind the patient and look at the heels. Does the heel point straight down (neutral), lean inward toward the other foot (valgus — common in flat feet), or lean outward away from the other foot (varus — common in high-arched feet)?</div>
+          </td>
+          <td>
+            <select id="rear_r" onchange="updateFlags()">
+              <option value="Neutral">Neutral — heel points straight down</option>
+              <option value="Valgus">Valgus — heel leans inward (eversion); common with flat feet</option>
+              <option value="Varus">Varus — heel leans outward (inversion); common with high arches</option>
+            </select>
+          </td>
+          <td>
+            <select id="rear_l" onchange="updateFlags()">
+              <option value="Neutral">Neutral — heel points straight down</option>
+              <option value="Valgus">Valgus — heel leans inward (eversion); common with flat feet</option>
+              <option value="Varus">Varus — heel leans outward (inversion); common with high arches</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Big toe joint (1st metatarsophalangeal joint)
+            <div class="meas-hint">Look at where the big toe meets the foot. Is the toe pointing straight ahead (normal), angling across toward the other toes (bunion / hallux valgus), or is the joint enlarged and stiff so the toe cannot bend up properly (hallux rigidus)?</div>
+          </td>
+          <td>
+            <select id="hallux_r" onchange="updateFlags()">
+              <option value="Normal">Normal — straight, moves freely</option>
+              <option value="Hallux Valgus">Hallux Valgus (bunion) — big toe angled toward 2nd toe; bony bump on inner side</option>
+              <option value="Hallux Rigidus">Hallux Rigidus — joint is stiff and enlarged; big toe cannot bend up at all</option>
+              <option value="Hallux Limitus">Hallux Limitus — big toe bends up only slightly; movement is restricted</option>
+            </select>
+          </td>
+          <td>
+            <select id="hallux_l" onchange="updateFlags()">
+              <option value="Normal">Normal — straight, moves freely</option>
+              <option value="Hallux Valgus">Hallux Valgus (bunion) — big toe angled toward 2nd toe; bony bump on inner side</option>
+              <option value="Hallux Rigidus">Hallux Rigidus — joint is stiff and enlarged; big toe cannot bend up at all</option>
+              <option value="Hallux Limitus">Hallux Limitus — big toe bends up only slightly; movement is restricted</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Smaller toes (2nd through 5th)
+            <div class="meas-hint">Look at the toes. Are they lying flat (normal), or are they bent in some way? Clawed toes are bent both at the base knuckle and the middle knuckle — they look like a claw. Hammered toes are bent mainly at the middle knuckle, creating a raised hump. Retracted toes are pulled back and up at the base joint, with the tips pointing down. All of these add height and create pressure points inside the shoe.</div>
+          </td>
+          <td>
+            <select id="toes_r" onchange="updateFlags()">
+              <option value="Normal">Normal — toes lie flat</option>
+              <option value="Clawed">Clawed — bent at base AND middle joint (like a claw)</option>
+              <option value="Hammered">Hammered — hump at middle joint; the top of the middle joint presses on the shoe</option>
+              <option value="Retracted">Retracted — base of toe raised, tip pointing down; puts pressure under the metatarsal heads</option>
+              <option value="Over-riding">Over-riding — one toe crosses over or under another</option>
+            </select>
+          </td>
+          <td>
+            <select id="toes_l" onchange="updateFlags()">
+              <option value="Normal">Normal — toes lie flat</option>
+              <option value="Clawed">Clawed — bent at base AND middle joint (like a claw)</option>
+              <option value="Hammered">Hammered — hump at middle joint; the top of the middle joint presses on the shoe</option>
+              <option value="Retracted">Retracted — base of toe raised, tip pointing down; puts pressure under the metatarsal heads</option>
+              <option value="Over-riding">Over-riding — one toe crosses over or under another</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Ankle position and movement
+            <div class="meas-hint">Can the patient lift the front of the foot upward (dorsiflex) while keeping the heel on the floor? Equinus means the ankle is stuck pointing downward — the heel cannot come down to the floor. This is common after stroke, in cerebral palsy, and in longstanding diabetes. If the ankle is stuck, the shoe must be built around that fixed position — you cannot correct it with footwear.</div>
+          </td>
+          <td>
+            <select id="ankle_r" onchange="updateFlags()">
+              <option value="Normal">Normal — ankle moves freely up and down</option>
+              <option value="Equinus (fixed)">Fixed equinus — ankle is permanently stuck pointing down; cannot dorsiflex at all</option>
+              <option value="Equinus (functional)">Functional equinus — restricted movement when standing but improves when knee is bent</option>
+              <option value="Hypermobile">Hypermobile — ankle moves excessively; very unstable</option>
+              <option value="Fused / Arthrodesis">Fused — ankle was surgically fixed in one position</option>
+            </select>
+          </td>
+          <td>
+            <select id="ankle_l" onchange="updateFlags()">
+              <option value="Normal">Normal — ankle moves freely up and down</option>
+              <option value="Equinus (fixed)">Fixed equinus — ankle is permanently stuck pointing down; cannot dorsiflex at all</option>
+              <option value="Equinus (functional)">Functional equinus — restricted movement when standing but improves when knee is bent</option>
+              <option value="Hypermobile">Hypermobile — ankle moves excessively; very unstable</option>
+              <option value="Fused / Arthrodesis">Fused — ankle was surgically fixed in one position</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Bony bumps and pressure points
+            <div class="meas-hint">Run your hand over the top and sides of the foot. Are there any bony lumps that stick out and would press against the inside of the shoe? Common sites: the back of the heel (Haglund's deformity — a bony lump at the Achilles attachment), the inside ankle bone, the top of a hammered toe. Record the location of any prominence — the bootmaker needs to know exactly where to relieve the upper.</div>
+          </td>
+          <td><input type="text" id="prom_r" placeholder="e.g. Haglund's bump at right heel; bump on top of 2nd toe"></td>
+          <td><input type="text" id="prom_l" placeholder="e.g. None / specify location"></td>
+        </tr>
+
+        <tr>
+          <td class="meas-label">
+            Amputation level (if applicable)
+            <div class="meas-hint">If part of the foot has been amputated, record exactly which toes or part of the foot are missing. For example: "Right 1st and 2nd toes", or "Transmetatarsal amputation — left foot (all toes and front part of foot removed)". This determines the type of prosthetic filler needed inside the shoe.</div>
+          </td>
+          <td><input type="text" id="amp_r" placeholder="e.g. None / Right 1st toe amputation"></td>
+          <td><input type="text" id="amp_l" placeholder="e.g. None / Left transmetatarsal amputation"></td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+    <div class="field">
+      <label>Any other deformity or shape notes</label>
+      <p class="field-hint">Anything unusual about the foot shape that does not fit the categories above. For example: Charcot foot (the midfoot has collapsed causing a rocker-bottom shape — very common in longstanding diabetes), severe forefoot spreading, post-surgical shape changes, or any other significant finding.</p>
+      <textarea id="deformity_notes" placeholder="e.g. Right foot: rocker-bottom Charcot deformity — midfoot collapsed. Left foot: post-bunionectomy, surgical scar on inner side."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Gait & Function -->
+<div class="form-section">
+  <div class="section-header"><span class="num">5</span>Walking Pattern &amp; Function</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:16px;">Watch the patient walk about 5 metres if possible. You do not need to do a full gait analysis — just observe the overall pattern and note anything unusual. This tells you what the shoe needs to do functionally during walking.</p>
+    <div class="form-grid form-grid-3">
+      <div class="field">
+        <label>Walking pattern</label>
+        <p class="field-hint">Choose the description that best matches how the patient walks.</p>
+        <select id="gait">
+          <option value="Normal">Normal — even, symmetric stride</option>
+          <option value="Antalgic (pain-avoidance)">Antalgic (pain-avoidance) — patient shortens steps and avoids loading a painful area</option>
+          <option value="Hemiplegic">Hemiplegic — one side of the body is stiff; common after stroke; the affected leg swings outward in a semi-circle</option>
+          <option value="Steppage">Steppage — patient lifts the knee high to clear a dropped foot; the foot slaps down</option>
+          <option value="Trendelenburg">Trendelenburg — the body dips to one side with each step; sign of hip weakness</option>
+          <option value="Shuffling">Shuffling — small steps with feet barely leaving the floor; common in Parkinson's and elderly patients</option>
+          <option value="Ataxic">Ataxic — wide-based, unsteady walking; balance problems</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mobility aids used</label>
+        <p class="field-hint">Does the patient use anything to help them walk? This affects how much weight goes through the foot and whether the shoe needs to be extra durable.</p>
+        <select id="mobility">
+          <option value="None — walks independently">None — walks independently</option>
+          <option value="Walking stick">Walking stick (one side)</option>
+          <option value="Elbow crutches">Elbow crutches</option>
+          <option value="Walking frame">Walking frame (zimmer frame)</option>
+          <option value="Wheelchair (part-time)">Wheelchair part of the time — walks short distances only</option>
+          <option value="Wheelchair (full-time)">Wheelchair full-time — shoe is for positioning and protection, not walking</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Weight-bearing status</label>
+        <p class="field-hint">Is the patient allowed to put full weight on both feet? This is usually specified by the surgeon or physician in the referral letter.</p>
+        <select id="wb">
+          <option value="Full weight-bearing both sides">Full weight-bearing on both feet</option>
+          <option value="Partial weight-bearing — specify side">Partial weight-bearing — specify which side in notes</option>
+          <option value="Non-weight-bearing — one side">Non-weight-bearing on one side</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Patient's daily activity level</label>
+        <p class="field-hint">How active is the patient? This determines how durable the shoe needs to be and how much cushioning is needed. A patient who walks many kilometres per day needs a much more robust shoe than one who walks only around the house.</p>
+        <select id="activity">
+          <option value="Sedentary (mostly sitting)">Sedentary — mostly sitting; walks only short distances at home</option>
+          <option value="Light (limited walking)">Light — walks for shopping and daily activities, mostly flat surfaces</option>
+          <option value="Moderate (regular walking)">Moderate — walks regularly; community and outdoor walking</option>
+          <option value="Heavy (occupational or sport)">Heavy — occupational standing and walking, or active sport / exercise</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Occupation</label>
+        <p class="field-hint">What does the patient do for work? A patient who stands on concrete all day needs far more cushioning and durability than an office worker. Some jobs also require specific shoe styles (e.g. safety standards, uniforms).</p>
+        <input type="text" id="occupation" placeholder="e.g. Teacher (standing), office worker, retired">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Limb Length -->
+<div class="form-section">
+  <div class="section-header"><span class="num">6</span>Leg Length Difference (LLD)</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">A leg length difference (LLD) means one leg is longer than the other. The body compensates by tilting the pelvis, bending the longer knee, or walking on tiptoe on the shorter side. An orthopaedic shoe can add a raise (built-up heel and sole) to the shorter side to bring the pelvis level and improve the walking pattern. This measurement is done with the patient lying flat on their back.</p>
+    <div class="form-grid form-grid-4">
+      <div class="field">
+        <label>Is there a leg length difference?</label>
+        <p class="field-hint">Do you suspect or has it been confirmed that one leg is shorter than the other?</p>
+        <select id="lld" onchange="updateFlags()">
+          <option value="No">No — legs appear equal length</option>
+          <option value="Suspected">Suspected — patient reports it, or you can see a pelvic tilt</option>
+          <option value="Confirmed">Confirmed — measured and documented</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Right leg — xiphisternum to ankle bone (mm)</label>
+        <p class="field-hint">Measure from the bottom of the breastbone (xiphisternum — the bony point where the ribs meet in the middle of the chest) down to the bony ankle knob on the inside (medial malleolus). Patient must be lying flat. Record in millimetres.</p>
+        <input type="number" id="lld_xiph_r" placeholder="mm" oninput="calcLLD()">
+      </div>
+      <div class="field">
+        <label>Left leg — xiphisternum to ankle bone (mm)</label>
+        <p class="field-hint">Same measurement on the left side. The difference between the two sides is the leg length discrepancy.</p>
+        <input type="number" id="lld_xiph_l" placeholder="mm" oninput="calcLLD()">
+      </div>
+      <div class="field">
+        <label>Measured difference (mm) — auto-calculated</label>
+        <p class="field-hint">The system will calculate this automatically. You can also type it in directly if you have already measured elsewhere.</p>
+        <input type="number" id="lld_diff" placeholder="auto-calculated or enter" class="calc-field" oninput="updateFlags()">
+      </div>
+      <div class="field">
+        <label>Which leg is shorter?</label>
+        <p class="field-hint">The shorter leg is the one that needs the raise in the shoe.</p>
+        <select id="lld_side">
+          <option value="N/A">N/A — no difference</option>
+          <option value="Right">Right leg is shorter</option>
+          <option value="Left">Left leg is shorter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Pelvis level (when standing)?</label>
+        <p class="field-hint">When the patient stands normally, is the pelvis level (hip bones at the same height), or does one side drop lower? You can see this by looking at the height of the patient's hip bones from behind, or by placing your hands on the tops of the hip bones and seeing if they are level.</p>
+        <select id="pelvic_level">
+          <option value="Level">Level — hips are at the same height</option>
+          <option value="Right hip lower">Right hip is lower — right leg is functionally shorter</option>
+          <option value="Left hip lower">Left hip is lower — left leg is functionally shorter</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. Existing Footwear & Patient Factors -->
+<div class="form-section">
+  <div class="section-header"><span class="num">7</span>Existing Footwear &amp; Patient Factors</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">Look at what the patient is currently wearing. The wear pattern on the sole and the deformation of the upper tells you more about how the foot functions than almost anything else. It is like reading a road map of the patient's gait.</p>
+    <div class="form-grid form-grid-3">
+      <div class="field">
+        <label>Current footwear type</label>
+        <p class="field-hint">What kind of shoes is the patient currently wearing? Are they appropriate for their condition?</p>
+        <input type="text" id="fw_style" placeholder="e.g. Standard retail trainer size 9, no modifications">
+      </div>
+      <div class="field">
+        <label>Sole wear pattern</label>
+        <p class="field-hint">Turn the shoe over and look at where the sole is worn down. Normal wear = mainly at the outer heel and ball of foot. Excessive medial (inner side) wear = the foot is rolling inward (pronation, flat foot). Excessive lateral (outer side) wear = the foot is rolling outward (supination, high arch). Wear only at the heel = short heel-to-ball on the last, or patient is not completing the step cycle.</p>
+        <select id="fw_wear">
+          <option value="Normal pattern">Normal — outer heel and ball area</option>
+          <option value="Excessive medial wear">Excessive inner side (medial) wear — foot rolling inward; flat foot sign</option>
+          <option value="Excessive lateral wear">Excessive outer side (lateral) wear — foot rolling outward; high arch sign</option>
+          <option value="Excessive heel wear">Excessive heel wear — not completing toe-off; possible equinus or stiff ankle</option>
+          <option value="Asymmetric — left heavier">Asymmetric — left shoe wears faster than right</option>
+          <option value="Asymmetric — right heavier">Asymmetric — right shoe wears faster than left</option>
+          <option value="Forefoot only">Forefoot only — patient walking on their toes; equinus or pain-avoidance</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Upper deformation</label>
+        <p class="field-hint">Look at the side and top of the shoe upper (the fabric/leather part). Is it bulging, stretched, or collapsed anywhere? Bulging medially (inner side) = bunion or flat foot pressing outward. Bulging laterally (outer side) = 5th toe deformity or wide forefoot. Heel counter collapsed = heel is too wide for the shoe, or counter is too soft.</p>
+        <select id="fw_upper">
+          <option value="None">No deformation — upper intact</option>
+          <option value="Medial bulge (inner side)">Bulging on inner side — bunion or flat foot pushing the upper outward</option>
+          <option value="Lateral bulge (outer side)">Bulging on outer side — 5th toe or wide forefoot</option>
+          <option value="Counter collapsed">Heel counter collapsed — shoe cannot grip the heel properly</option>
+          <option value="Vamp creasing at wrong position">Deep diagonal crease in the vamp (front) — heel-to-ball length mismatch</option>
+          <option value="Stretched across the toes">Stretched across the toe area — shoe too narrow for the foot</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hand function</label>
+        <p class="field-hint">Can the patient use both hands normally to do up their shoes? This determines what type of fastening you prescribe. Someone with one functional hand, severe arthritis in the fingers, or a tremor cannot manage laces and needs Velcro instead.</p>
+        <select id="hand_function">
+          <option value="Normal — both hands">Normal — can use both hands without difficulty</option>
+          <option value="Reduced — one hand only">Reduced — can only use one hand (stroke, amputation)</option>
+          <option value="Reduced — arthritis or weak grip">Reduced — arthritis or weak grip; cannot pull laces tight</option>
+          <option value="Very limited">Very limited — cannot manage any standard fastening independently</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Can the patient reach and see their feet?</label>
+        <p class="field-hint">Can the patient bend down far enough to put on their own shoes? Patients with obesity, a large abdomen, or hip replacements often struggle to reach their feet. This affects the design — a long-handled shoe horn and a very wide opening in the shoe may be needed, or a carer will be putting the shoes on.</p>
+        <select id="bending">
+          <option value="Yes — puts shoes on independently">Yes — can put shoes on independently without difficulty</option>
+          <option value="Difficult but manages">Difficult but manages with effort or a shoe horn</option>
+          <option value="Cannot reach — needs assistance">Cannot reach feet — carer or family member puts shoes on</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Patient's style preferences</label>
+        <p class="field-hint">What does the patient want the shoe to look like? Some patients are very self-conscious about medical footwear. Others just want function. Knowing this helps you choose between different stock options or explain to the patient what is and is not achievable clinically. Write "No preference" if the patient does not mind.</p>
+        <textarea id="fw_prefs" placeholder="e.g. Patient wants a lace-up boot style; black or brown leather only; concerned about shoe looking 'medical'"></textarea>
+      </div>
+      <div class="field">
+        <label>Patient's likely compliance</label>
+        <p class="field-hint">Based on your conversation with the patient, how likely are they to actually wear the orthopaedic footwear? A patient who refuses to wear anything other than their favourite trainers will not benefit from an expensive bespoke shoe. Document this so you can plan appropriate follow-up and education.</p>
+        <select id="concordance">
+          <option value="High — patient understands and is motivated">High — patient understands the need and is motivated to wear the footwear</option>
+          <option value="Moderate — some reservations">Moderate — has some reservations about appearance or comfort; needs education</option>
+          <option value="Concern — likely non-compliance">Concern — patient is resistant; may not wear the footwear regularly</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" onclick="switchTab('measurements')">Next: Measurements →</button>
+</div>
+</div><!-- /assessment-tab -->
+
+<!-- ═══════════ TAB 2 — MEASUREMENTS ═══════════ -->
+<div id="measurements-tab" class="tab-panel">
+<div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+
+<div class="form-section">
+  <div class="section-header"><span class="num">—</span>How to take measurements</div>
+  <div class="section-body">
+    <p class="field-hint"><strong>All measurements in millimetres (mm).</strong> The patient should be seated on a raised platform or chair so you can work at a comfortable height. They should wear the hosiery (socks/stockings) they will normally wear with the shoe. Record the measurement method: if they were barefoot, note it. Take both seated and standing lengths — the foot gets longer under body weight and you need to know by how much. Use a 7 mm ballpoint pen, a flexible metric tape measure (6–10 mm wide), and a height gauge (or a set square and ruler). Trace the foot outline on paper first — this gives the bootmaker or manufacturer a visual reference.</p>
+  </div>
+</div>
+
+<!-- Length -->
+<div class="form-section">
+  <div class="section-header"><span class="num">7</span>Length Measurements</div>
+  <div class="section-body">
+    <table class="bilateral-table">
+      <thead><tr><th>Measurement</th><th>Right (mm)</th><th>Left (mm)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="meas-label">
+            Length — seated (no weight on foot)
+            <div class="meas-hint">Patient sits with the ankle at 90° and the leg vertical. Measure from the back of the heel to the tip of the longest toe. This is the "true" bone length before the foot spreads under load. Use a Brannock device, size stick, or ruler. Record to the nearest millimetre.</div>
+          </td>
+          <td><input type="number" id="len_seat_r" placeholder="mm" oninput="calcElongation()"></td>
+          <td><input type="number" id="len_seat_l" placeholder="mm" oninput="calcElongation()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Length — standing (full body weight)
+            <div class="meas-hint">Same measurement but with the patient standing and full body weight through both feet. The foot gets longer (elongates) as the arch flattens and soft tissues spread. The difference between this and the seated measurement tells you how much length allowance to add to the last. A difference of more than 10 mm means the foot is very flexible and a significant length addition is needed.</div>
+          </td>
+          <td><input type="number" id="len_stand_r" placeholder="mm" oninput="calcElongation()"></td>
+          <td><input type="number" id="len_stand_l" placeholder="mm" oninput="calcElongation()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Foot elongation — auto-calculated
+            <div class="meas-hint">This is calculated automatically: standing length minus seated length. This is added to the last length. Values over 10 mm indicate a very mobile (flexible) foot — flag this for the manufacturer.</div>
+          </td>
+          <td><input type="text" id="elong_r" readonly class="calc-field" placeholder="auto"></td>
+          <td><input type="text" id="elong_l" readonly class="calc-field" placeholder="auto"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Heel-to-ball length — outer side (5th metatarsal joint)
+            <div class="meas-hint">This is the distance from the back of the heel to the joint at the base of the little toe (5th metatarsophalangeal joint — you can feel the knuckle of the little toe on the outer side of the foot). The shoe is engineered to flex across this line. This is arguably the most critical measurement — if it is wrong, the shoe bends in the wrong place and will never fit properly no matter how many adjustments are made.</div>
+          </td>
+          <td><input type="number" id="h2b_lat_r" placeholder="mm"></td>
+          <td><input type="number" id="h2b_lat_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Heel-to-ball length — inner side (1st metatarsal joint)
+            <div class="meas-hint">Same as above, but measured to the joint at the base of the big toe (1st metatarsophalangeal joint — the large knuckle on the inner side of the foot). In a normal foot, the inner heel-to-ball is slightly longer than the outer. In a bunion (hallux valgus), the inner joint is pushed much further forward, making this measurement significantly longer — and requiring a specially shaped last.</div>
+          </td>
+          <td><input type="number" id="h2b_med_r" placeholder="mm"></td>
+          <td><input type="number" id="h2b_med_l" placeholder="mm"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Width -->
+<div class="form-section">
+  <div class="section-header"><span class="num">8</span>Width Measurements</div>
+  <div class="section-body">
+    <table class="bilateral-table">
+      <thead><tr><th>Measurement</th><th>Right (mm)</th><th>Left (mm)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="meas-label">
+            Ball joint width (across the knuckles of all 5 toes)
+            <div class="meas-hint">Measure the width of the forefoot at its widest point — across the knuckle of the big toe to the knuckle of the little toe (1st to 5th metatarsal heads). Take this measurement STANDING because the forefoot spreads under body weight. This tells you how wide the front of the shoe needs to be. If this measurement is wider than the standard last, you need a wider last or a modification.</div>
+          </td>
+          <td><input type="number" id="jt_width_r" placeholder="mm" oninput="updateFlags()"></td>
+          <td><input type="number" id="jt_width_l" placeholder="mm" oninput="updateFlags()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Heel width (widest part of the heel)
+            <div class="meas-label"></div>
+            <div class="meas-hint">Measure across the widest part of the heel bone (calcaneus). The heel seat of the shoe must match this closely. Too narrow = the heel is squeezed and blistered. Too wide = the shoe slips on the heel and the patient grips with their toes to hold it on, which can cause permanent toe deformity. A narrow heel on a wide forefoot is a very common combination that cannot be fitted in a standard shoe — bespoke is required.</div>
+          </td>
+          <td><input type="number" id="heel_width_r" placeholder="mm"></td>
+          <td><input type="number" id="heel_width_l" placeholder="mm"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Girth -->
+<div class="form-section">
+  <div class="section-header"><span class="num">9</span>Girth (Circumference) Measurements</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">Girth measurements are the circumferences around the foot at different levels. They define the 3-dimensional volume of the shoe — because two feet can have exactly the same width but very different heights on top (especially in high-arched or very swollen feet), width alone is not enough to specify a shoe. Wrap the tape snugly around the foot, then release slightly to normal tissue tension before reading.</p>
+    <table class="bilateral-table">
+      <thead><tr><th>Measurement</th><th>Right (mm)</th><th>Left (mm)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="meas-label">
+            Joint girth (oblique tape around the ball of the foot)
+            <div class="meas-hint">The most important girth measurement. The tape goes diagonally around the foot at the level of the metatarsal heads (the knuckles at the base of the toes) — from the inner side of the 1st metatarsal head, diagonally across the top of the foot to the outer side of the 5th metatarsal head, and back under the foot. This is the fullest circumference of the forefoot and determines how much space the front of the shoe needs to have. Take this STANDING. If an insole/orthotic is being prescribed, add twice its thickness to this measurement.</div>
+          </td>
+          <td><input type="number" id="girth_jt_r" placeholder="mm" oninput="updateFlags()"></td>
+          <td><input type="number" id="girth_jt_l" placeholder="mm" oninput="updateFlags()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Waist girth (just behind the ball of the foot)
+            <div class="meas-hint">The tape goes around the foot immediately behind the metatarsal heads — in the narrowest part between the ball of the foot and the arch. This is the "waist" of the shoe. If the waist of the shoe is too wide, the foot slides forward and the toes jam into the toe box. If too narrow, it compresses the middle of the foot.</div>
+          </td>
+          <td><input type="number" id="girth_wt_r" placeholder="mm"></td>
+          <td><input type="number" id="girth_wt_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Instep girth (across the top of the arch)
+            <div class="meas-hint">The tape goes around the foot at the highest point of the arch — roughly level with the joint between the 1st metatarsal bone and the medial cuneiform (you can feel the arch of the foot from the top). This measurement defines how much volume is needed over the top of the arch. A high-arched foot (pes cavus) has a very high instep — the shoe needs a wider opening and more depth here. A flat foot has a lower instep.</div>
+          </td>
+          <td><input type="number" id="girth_in_r" placeholder="mm"></td>
+          <td><input type="number" id="girth_in_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Long heel girth (from instep point around the back of the heel)
+            <div class="meas-hint">From the same instep measurement point, the tape goes around the back of the most prominent point of the heel (the very back of the heel bone) and back to the instep point. This defines the total volume of the back of the shoe — the quarters and heel counter. If someone has a prominent bump at the back of the heel (Haglund's deformity), this measurement will be larger and the bootmaker needs to know to shape the counter around it.</div>
+          </td>
+          <td><input type="number" id="girth_lh_r" placeholder="mm"></td>
+          <td><input type="number" id="girth_lh_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Short heel girth (from front of ankle to back of heel)
+            <div class="meas-hint">From the same retro-calcaneal (back of heel) point, the tape goes to the front of the ankle (the crease at the front of the ankle joint). Together with the long heel, this defines the taper of the rear of the shoe — how the quarters narrow from the heel to the ankle. Important in equinus (the fixed ankle position changes this shape significantly) and in patients with a very narrow ankle.</div>
+          </td>
+          <td><input type="number" id="girth_sh_r" placeholder="mm"></td>
+          <td><input type="number" id="girth_sh_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Insole / orthotic thickness (if one is being prescribed)
+            <div class="meas-hint">If you are going to put a custom insole or orthotic inside the shoe, you need to add extra space inside the shoe to accommodate it. The rule is: add TWICE the thickness of the insole to the joint girth measurement. For example, if the insole is 8 mm thick, add 16 mm to the joint girth. The system will calculate this automatically.</div>
+          </td>
+          <td><input type="number" id="ortho_depth_r" placeholder="mm" oninput="calcOrthoDep()"></td>
+          <td><input type="number" id="ortho_depth_l" placeholder="mm" oninput="calcOrthoDep()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Insole girth addition — auto-calculated (2× thickness)
+            <div class="meas-hint">This is calculated automatically. Add this value to the joint girth measurement when specifying the last to the manufacturer.</div>
+          </td>
+          <td><input type="text" id="ortho_add_r" readonly class="calc-field" placeholder="auto"></td>
+          <td><input type="text" id="ortho_add_l" readonly class="calc-field" placeholder="auto"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Heights -->
+<div class="form-section">
+  <div class="section-header"><span class="num">10</span>Height Measurements</div>
+  <div class="section-body">
+    <table class="bilateral-table">
+      <thead><tr><th>Measurement</th><th>Right (mm)</th><th>Left (mm)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="meas-label">
+            Dorsum height (the highest point on top of the foot)
+            <div class="meas-hint">Measure vertically from the floor to the highest point on top of the foot, measured at the instep level. A high-arched foot (pes cavus) will have a large dorsum height — the shoe needs more internal depth over the instep to avoid the upper pressing down on the top of the foot. A flat foot will have a low dorsum height.</div>
+          </td>
+          <td><input type="number" id="ht_dorsum_r" placeholder="mm" oninput="updateFlags()"></td>
+          <td><input type="number" id="ht_dorsum_l" placeholder="mm" oninput="updateFlags()"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            1st toe height (tip of the big toe from the floor)
+            <div class="meas-hint">Measure vertically from the floor to the top (nail) of the big toe while the patient stands. The inside of the toe box must be at least this high, plus a few millimetres of clearance. This is especially important if the patient has a thickened nail (adds height) or a rigid big toe that cannot flex downward.</div>
+          </td>
+          <td><input type="number" id="ht_toe1_r" placeholder="mm"></td>
+          <td><input type="number" id="ht_toe1_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Height of any prominent deformity (bony bump or raised toe)
+            <div class="meas-hint">If there is a hammered toe, a bony lump on top of a toe joint, or any other raised prominence, measure its height from the floor. This tells the bootmaker exactly how much extra depth is needed directly over that specific area, and by how much the upper needs to be "blocked up" (shaped outward) to accommodate it.</div>
+          </td>
+          <td><input type="number" id="ht_prom_r" placeholder="mm"></td>
+          <td><input type="number" id="ht_prom_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">Location of the prominent deformity measured above</td>
+          <td><input type="text" id="ht_prom_loc_r" placeholder="e.g. Top of right 2nd PIP joint"></td>
+          <td><input type="text" id="ht_prom_loc_l" placeholder="e.g. None"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Boot -->
+<div class="form-section">
+  <div class="section-header"><span class="num">11</span>Boot Measurements (only if a boot is being prescribed)</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">These measurements are only needed if the patient requires an ankle boot or full boot — for example: a significant raise (more than 3 cm), a calliper, an AFO, ankle instability, or equinus. Leave blank if a shoe is being prescribed.</p>
+    <table class="bilateral-table">
+      <thead><tr><th>Measurement</th><th>Right (mm)</th><th>Left (mm)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="meas-label">
+            Malleolar circumference (around the ankle bones)
+            <div class="meas-hint">The circumference of the leg at the level of the inside ankle bone (medial malleolus). This is the narrowest part of the lower leg and represents the minimum opening size the boot needs to have so that the foot can slide in and out. Measured with the foot held at 90°.</div>
+          </td>
+          <td><input type="number" id="boot_mall_r" placeholder="mm"></td>
+          <td><input type="number" id="boot_mall_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Ankle circumference (just above the ankle bones)
+            <div class="meas-hint">The circumference of the leg just above the ankle bones. This is where the boot should grip the ankle to provide support. Important for boots that need to control ankle movement or hold a calliper in place.</div>
+          </td>
+          <td><input type="number" id="boot_ank_r" placeholder="mm"></td>
+          <td><input type="number" id="boot_ank_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Top of boot circumference
+            <div class="meas-hint">The circumference at the height where the boot will end. For a standard ankle boot this is about 150–175 mm from the floor. The top of the boot must not constrict the leg.</div>
+          </td>
+          <td><input type="number" id="boot_top_r" placeholder="mm"></td>
+          <td><input type="number" id="boot_top_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Required boot height (mm from floor)
+            <div class="meas-hint">How high up the leg does the boot need to come? Measured in millimetres from the floor. Standard ankle boot = 150–200 mm. Taller boots for major raises or callipers may be 250–350 mm or higher.</div>
+          </td>
+          <td><input type="number" id="boot_ht_r" placeholder="mm"></td>
+          <td><input type="number" id="boot_ht_l" placeholder="mm"></td>
+        </tr>
+        <tr>
+          <td class="meas-label">
+            Height of inside ankle bone above the floor
+            <div class="meas-hint">Measure from the floor to the centre of the medial malleolus (the rounded bony knob on the inside of the ankle). This tells the bootmaker where the quarter of the boot needs to end — the top of the quarter must sit below this point to avoid pressing on the ankle bone.</div>
+          </td>
+          <td><input type="number" id="med_mall_ht_r" placeholder="mm"></td>
+          <td><input type="number" id="med_mall_ht_l" placeholder="mm"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-outline" onclick="switchTab('assessment')">← Back</button>
+  <button class="btn btn-primary" onclick="switchTab('prescription')">Next: Prescription →</button>
+</div>
+</div><!-- /measurements-tab -->
+
+<!-- ═══════════ TAB 3 — PRESCRIPTION ═══════════ -->
+<div id="prescription-tab" class="tab-panel">
+<div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+
+<!-- Footwear type -->
+<div class="form-section">
+  <div class="section-header"><span class="num">12</span>Footwear Type Decision</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-3">
+      <div class="field">
+        <label>Footwear category</label>
+        <p class="field-hint"><strong>Stock:</strong> An off-the-shelf shoe from a manufacturer's range, selected because it fits or comes close. Good for simple problems like needing extra width or depth.<br><strong>Modular (modified stock):</strong> A stock shoe that is altered — stretched, padded, a rocker sole added, etc. Good for moderate problems where the standard last works but some changes are needed.<br><strong>Bespoke:</strong> Made from scratch to the patient's exact measurements. Essential when the foot shape is so abnormal that no standard last will fit — for example, a fixed equinus, Charcot foot, or a raise of more than 5 cm. More expensive and takes longer, but is the only appropriate option for complex cases.</p>
+        <select id="fw_category">
+          <option value="Stock (off-the-shelf)">Stock — select from manufacturer's standard range</option>
+          <option value="Modular (modified stock)">Modular — stock shoe with specific modifications</option>
+          <option value="Bespoke">Bespoke — made to measure from the patient's own last</option>
+          <option value="Temporary / Healing shoe">Temporary / Healing shoe — short-term while wound heals</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Shoe or boot?</label>
+        <p class="field-hint"><strong>Shoe:</strong> Standard height — below the ankle. Good for most cases.<br><strong>Ankle boot:</strong> Comes up to just above the ankle. Good for moderate ankle support, larger raises (2–4 cm), or when the foot needs more retention.<br><strong>Boot:</strong> Comes well above the ankle. Needed for large raises (5 cm+), callipers, AFOs, equinus, or when maximum ankle stability is required.</p>
+        <select id="fw_style_rx">
+          <option value="Shoe">Shoe — below ankle height</option>
+          <option value="Ankle Boot">Ankle Boot — just above the ankle</option>
+          <option value="Boot">Boot — well above the ankle</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Manufacturer / Last reference</label>
+        <p class="field-hint">Which manufacturer are you ordering from, and which last (the foot-shaped mould the shoe is built on) do you want to use? If you do not know the specific last, write the manufacturer's name and they will advise based on the measurements. For bespoke orders, write "Bespoke last to measurement chart".</p>
+        <input type="text" id="manufacturer" placeholder="e.g. Cosyfeet / P.W. Minor / Bespoke to measurement chart">
+      </div>
+      <div class="field">
+        <label>Heel height (mm)</label>
+        <p class="field-hint">How high off the ground is the heel of the shoe? Standard orthopaedic shoes have a heel of about 24 mm. A lower heel (12–18 mm) is more comfortable for patients who have walked in flat shoes all their life. A higher heel may be needed on the shorter leg of a patient with a leg length difference. Never change the heel height without considering the effect on balance and ankle position.</p>
+        <input type="number" id="heel_ht_rx" placeholder="mm (standard = 24 mm)">
+      </div>
+      <div class="field">
+        <label>Upper material</label>
+        <p class="field-hint">What the outside of the shoe is made of. <strong>Soft leather</strong> is the standard for orthopaedic footwear — it moulds to the foot shape, breathes, and is kind to fragile skin. <strong>Diabetic-grade soft leather</strong> is the softest available — essential for at-risk feet. Stretch panels can accommodate swelling but give less support.</p>
+        <select id="upper_mat">
+          <option value="Soft leather">Soft leather — standard orthopaedic choice</option>
+          <option value="Diabetic-grade extra-soft leather">Diabetic-grade extra-soft leather — for at-risk neuropathic feet</option>
+          <option value="Full-grain leather">Full-grain leather — more durable; active patient</option>
+          <option value="Nubuck (suede-like)">Nubuck — softer appearance; moderate activity</option>
+          <option value="Stretch vamp panel">With stretch panel — for oedematous or very wide feet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Lining material</label>
+        <p class="field-hint">The inside lining touches the foot directly. <strong>Seam-free leather lining</strong> is the safest for at-risk skin — no stitching ridges to cause pressure. <strong>Padded diabetic lining</strong> adds a layer of soft foam under the lining for extra cushioning. Standard fabric linings are used in normal-risk patients.</p>
+        <select id="lining">
+          <option value="Full leather lining">Full leather lining — standard</option>
+          <option value="Seam-free leather lining">Seam-free leather lining — for at-risk / neuropathic skin; no stitching ridges inside</option>
+          <option value="Padded diabetic lining">Padded diabetic lining — seam-free + soft cushioning layer</option>
+          <option value="Anti-microbial lining">Anti-microbial lining — for patients with foot odour or fungal issues</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upper features -->
+<div class="form-section">
+  <div class="section-header"><span class="num">13</span>Upper Construction Features</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-2">
+      <div>
+        <span class="check-label-main">Toe Box Specification</span>
+        <p class="field-hint" style="margin-bottom:10px;">The toe box is the front section of the shoe that covers the toes. Standard toe boxes are too low and too narrow for most patients with foot deformity.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_extradepth" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Full-length extra depth</strong>
+              <span class="check-item-hint">The entire shoe is made deeper (more room from the insole to the top of the shoe). Essential when a custom insole/orthotic is being prescribed — the insole takes up space and without extra depth the foot is pushed up and the toes press on the roof of the shoe.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_toedepth" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Extra depth at toe box only</strong>
+              <span class="check-item-hint">Only the front section (toes) is made deeper. Used when there are clawed, hammered, or raised toes that need clearance, but no custom insole is needed.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_notopuff" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>NO toe puff (no stiffened toe cap)</strong>
+              <span class="check-item-hint">Standard shoes have a stiffened "mudguard" section at the toe tip. In patients with neuropathy, prominent toes, or at-risk skin, this hard section presses on the toes and causes ulceration. Specify "no toe puff" so the inside of the toe box is completely soft.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_widebox" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Wide toe box</strong>
+              <span class="check-item-hint">Extra width across the toe section. Used for bunions, wide forefeet, multiple toe deformities, or oedematous feet.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <span class="check-label-main">Heel Counter Specification</span>
+        <p class="field-hint" style="margin-bottom:10px;">The heel counter is the stiff cup at the back of the shoe that grips and controls the heel. Getting this right is the most important part of the shoe fitting process.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_firmctr" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Firm heel counter</strong>
+              <span class="check-item-hint">A hard, rigid cup that controls the heel position firmly. Needed for flat feet (prevents the heel from rolling inward), for hypermobile ankles, for patients using callipers, and as the anchor point for AFOs.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_softctr" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Softened heel counter</strong>
+              <span class="check-item-hint">A softer, more flexible counter. Used when the back of the heel has a bony prominence (Haglund's bump), when the Achilles tendon is tender, or when the skin at the back of the heel is fragile.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_extmed" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Extended medial heel counter</strong>
+              <span class="check-item-hint">The counter is extended further forward on the inside (medial) side of the foot, reaching to the level of the navicular bone (the prominent inner-side bone of the arch). This provides a "shelf" that prevents the arch from collapsing inward. Used for flat feet and severe rearfoot valgus.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_padcol" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Padded collar (padded top line)</strong>
+              <span class="check-item-hint">The top edge of the shoe (where it meets the ankle) is padded with foam or soft leather. Prevents the edge from cutting into the ankle bones (malleoli) or the Achilles tendon. Important for patients with bony ankles or tender Achilles tendons.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <span class="check-label-main">Vamp &amp; Upper Features</span>
+        <p class="field-hint" style="margin-bottom:10px;">The vamp is the front section of the shoe upper that covers the top of the foot from the toe box back to the fastening.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_seamfree" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Seam-free vamp interior</strong>
+              <span class="check-item-hint">No stitching or seams on the inside surface of the front of the shoe. Any internal seam can cause a pressure ridge that in a neuropathic patient will create an ulcer the patient cannot feel. Essential for diabetic and neuropathic patients.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_padtongue" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Padded tongue</strong>
+              <span class="check-item-hint">The tongue of the shoe (the flap under the laces) is padded with soft foam. Prevents pressure on the top of the foot at the instep, especially in patients with a high instep (pes cavus) or bony dorsum.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_lowopen" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Wide / low-cut opening for easy entry</strong>
+              <span class="check-item-hint">The shoe opening (throat) is made wider and lower so that the foot can slide in without requiring the ankle to flex much. Essential for patients with a fixed equinus, severe ankle stiffness, or limited ankle movement, and for patients with very swollen feet.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="ub_havrelief" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Bunion pocket / relief cut for HAV</strong>
+              <span class="check-item-hint">A shaped-out area (pocket) in the inner side of the upper to accommodate the bony bunion prominence without any pressure on it. Only possible in bespoke or modular footwear. This is the definitive treatment for bunion pressure relief in footwear.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <span class="check-label-main">Fastening Type</span>
+        <p class="field-hint" style="margin-bottom:10px;">Never prescribe a slip-on shoe for a patient who walks. A shoe that has no fastening must be tight enough to stay on in swing phase — which means it is too tight in stance phase and will cause pressure. And it cannot be adjusted.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="fast_lace" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Lace (Blucher or Gibson style)</strong>
+              <span class="check-item-hint">Best for maximum adjustability. Blucher (open-tab) style is preferred for orthopaedic work — the two sides of the shoe open completely outward, making it easy to get the foot in, especially with an AFO, a large instep, or reduced ankle movement. Best for pes cavus, variable oedema, and technically demanding fits.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="fast_velcro" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Velcro straps</strong>
+              <span class="check-item-hint">Best for patients who cannot manage laces — stroke patients who use only one hand, patients with severe arthritis in the finger joints, patients with poor vision, or elderly patients who find laces too fiddly. Specify the number of straps and whether they go from inside to outside (standard) or outside to inside (for one-handed use).</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="fast_zip" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Zip</strong>
+              <span class="check-item-hint">A zip on the inner side of the boot or shoe allows very easy entry — the shoe opens completely. Useful for patients who cannot manage laces but can pull a zip. Often combined with a lace or Velcro on the outside for a firmer fit.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="fast_buckle" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Buckle</strong>
+              <span class="check-item-hint">A traditional buckle strap — easier to manage than laces but provides good adjustment. Often used on sandals and high-profile boots with callipers.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Blocking instructions (bony prominence relief)</label>
+        <p class="field-hint">If a toe or bony prominence needs extra space inside the shoe, tell the bootmaker specifically: which toe, how high (in mm) they need to "block up" (push outward) the upper above it. For example: "Block up 10 mm over right 2nd PIP joint (top of middle joint of 2nd toe)" or "Block up 8 mm over dorsal talar head (top of foot at arch level) — right side".</p>
+        <input type="text" id="blocking" placeholder="e.g. Block up 10mm over R 2nd PIP joint; 8mm over R HAV prominence">
+      </div>
+      <div class="field">
+        <label>Bunion / deformity accommodation notes</label>
+        <p class="field-hint">Any additional width needed at specific points — for example: "Widen sole board 12 mm at R 1st MTH to accommodate bunion" or "Extend sole width laterally at L 5th MTH — 5th toe is prominent". These are instructions to change the physical width of the shoe at specific points.</p>
+        <input type="text" id="hav_notes" placeholder="e.g. Widen sole board 12mm at R 1st MTH for bunion accommodation">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sole -->
+<div class="form-section">
+  <div class="section-header"><span class="num">14</span>Sole Modifications</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-2">
+      <div>
+        <span class="check-label-main">Rocker Sole</span>
+        <p class="field-hint" style="margin-bottom:10px;">A rocker sole is a sole that is curved so the shoe rolls forward without the foot needing to bend. It eliminates bending at the toe joints, which is essential when those joints are painful, fused, or have had the toes amputated. There are different types depending on where you need to stop the foot from bending.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_rocker_toe" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Toe-only rocker (apex in front of the big toe joint)</strong>
+              <span class="check-item-hint">The sole curves up steeply just in front of the big toe joint, so the foot rocks over the tip of the shoe without the big toe joint ever needing to bend. The definitive treatment for hallux rigidus (stiff big toe) in footwear. The apex (the highest point of the rocker) must be positioned proximal to (behind) the 1st metatarsophalangeal joint. Always add a rigid shank (stiff plate in the sole) and a compensating heel piece.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_rocker_forefoot" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Forefoot rocker (apex at metatarsal head level)</strong>
+              <span class="check-item-hint">The sole curves up at the level of all the metatarsal heads (the ball of the foot), offloading pressure from the whole forefoot. Used for: all metatarsal head pain (metatarsalgia), clawed/retracted toes causing plantar pressure, diabetic pressure ulcers under the ball of the foot. Reduces push-off pressure at the ball of the foot by about 30–50%.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_rocker_heel2toe" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Heel-to-toe rocker (the whole sole curves)</strong>
+              <span class="check-item-hint">The entire sole is curved from heel to toe, like a rocking chair. The foot rolls forward with each step without bending at any point. Used for: fused ankles (ankle arthrodesis), fixed equinus, large leg length raises (the raise needs the rocker to allow normal gait), and below-knee amputees. Requires a rigid shank throughout the sole and a compensating heel piece to prevent the shoe from making the patient feel like they are falling forward.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div>
+        <span class="check-label-main">Wedges and Flares</span>
+        <p class="field-hint" style="margin-bottom:10px;">Wedges change the angle of the foot by making one side of the sole thicker than the other. Flares widen the base of the sole on one side to increase stability.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_medwedge" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Medial wedge (thicker on inside)</strong>
+              <span class="check-item-hint">Makes the inner side of the sole thicker than the outer side. This tilts the foot outward (corrects inward rolling). Used for: flat feet with rearfoot valgus (inward-rolling heel), over-pronation.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_latwedge" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Lateral wedge (thicker on outside)</strong>
+              <span class="check-item-hint">Makes the outer side of the sole thicker than the inner side. This tilts the foot inward (corrects outward rolling). Used for: high-arched feet with rearfoot varus (outward-rolling heel), lateral ankle instability.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_medflare" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Medial heel flare</strong>
+              <span class="check-item-hint">The sole is wider than normal on the inner side of the heel, increasing the contact area medially. This provides greater stability for a pronating (inward-rolling) foot without adding as much height as a wedge. A subtle but effective modification.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_latflare" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Lateral heel flare</strong>
+              <span class="check-item-hint">The sole is wider than normal on the outer side of the heel, providing greater stability for a supinating (outward-rolling) foot. Also used after lateral ankle ligament reconstruction to widen the base of support.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_sach" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>SACH heel</strong>
+              <span class="check-item-hint">A Solid Ankle Cushion Heel — a wedge of rubber or foam built into the back of the heel that compresses on heel strike to absorb impact. Used when the ankle cannot absorb shock normally — fused ankles, equinus, callipers. Also excellent on the raised shoe in leg length discrepancy cases.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_metbar" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Metatarsal bar</strong>
+              <span class="check-item-hint">A transverse strip across the sole just behind the metatarsal heads (the ball of the foot) that takes some of the load off the heads. A less dramatic alternative to a forefoot rocker — it reduces pressure under the metatarsal heads without eliminating toe joint movement. Used for mild to moderate metatarsal pain.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_shank" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Rigid shank / carbon fibre insert</strong>
+              <span class="check-item-hint">A rigid plate built into the sole of the shoe (between the insole and the outer sole) that prevents the shoe from bending. Essential whenever a rocker sole is prescribed — if the shoe can still bend, the rocker effect is lost. Also used for painful forefoot joints (hallux rigidus, metatarsal fractures) where any bending causes pain.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sol_comp" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Compensating heel piece</strong>
+              <span class="check-item-hint">When a rocker sole is added, the shoe tilts forward and the patient feels like they are falling. A compensating heel piece is a wedge added to the heel to restore the original heel-to-toe angle of the shoe, making the patient feel balanced again. Always add this when prescribing a rocker sole.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field">
+      <label>Rocker apex position (where should the sole start curving?)</label>
+      <p class="field-hint">For rocker soles: specify exactly where the apex (the highest point of the curve, where the sole leaves the ground) should be positioned. For a toe-only rocker for hallux rigidus, it should be "immediately proximal to (behind) the 1st MTPJ" — in other words, just behind the big toe joint. For a forefoot rocker, it should be "at the level of the metatarsal heads". Being precise here is critical — a rocker apex in the wrong place can make the problem worse.</p>
+      <input type="text" id="rocker_apex" placeholder="e.g. Immediately proximal to (behind) R 1st MTPJ / At level of MTHs bilaterally">
+    </div>
+  </div>
+</div>
+
+<!-- Elevation -->
+<div class="form-section">
+  <div class="section-header"><span class="num">15</span>Leg Length Raise Prescription</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">If there is a leg length difference, a raise is added to the shoe on the shorter side to bring the pelvis level. The raise is not all heel — it is graduated from heel to toe using the formula below. A raise of less than 5 cm can usually be added to the outside of a standard shoe sole. A raise of more than 5 cm must be built into the shoe itself (bespoke construction).</p>
+    <div class="form-grid form-grid-4">
+      <div class="field">
+        <label>Heel raise (mm)</label>
+        <p class="field-hint">Full correction at the heel. Heel raise = discrepancy × 1.0. For example, a 20 mm discrepancy = 20 mm heel raise.</p>
+        <input type="number" id="raise_heel" placeholder="mm" oninput="calcRaise()">
+      </div>
+      <div class="field">
+        <label>MTH raise (mm) — auto-suggested</label>
+        <p class="field-hint">Half the correction at the ball of the foot (metatarsal heads). MTH raise = discrepancy × 0.5. Auto-calculated, but you can override.</p>
+        <input type="number" id="raise_mth" placeholder="mm (= ½ of heel raise)" class="calc-field" oninput="">
+      </div>
+      <div class="field">
+        <label>Toe raise (mm)</label>
+        <p class="field-hint">Quarter correction at the toe tip. Toe raise = discrepancy × 0.25, or 0 if toe-off is not affected. For raises less than 15 mm, the toe raise is often 0.</p>
+        <input type="number" id="raise_toe" placeholder="mm (= ¼ or 0)">
+      </div>
+      <div class="field">
+        <label>Type of raise</label>
+        <p class="field-hint"><strong>External</strong> = built onto the outside of the sole (visible, but removable and can be transferred to a new shoe). <strong>Internal</strong> = built into the last inside the shoe (invisible, but makes the shoe heavier and cannot be transferred). <strong>Combined</strong> = some internal + some external.</p>
+        <select id="raise_type">
+          <option value="External">External — added to outside of sole</option>
+          <option value="Internal">Internal — built into the last (invisible)</option>
+          <option value="Combined">Combined — internal + external</option>
+          <option value="N/A">N/A — no raise needed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Which shoe receives the raise?</label>
+        <p class="field-hint">The raise goes on the shoe on the shorter side.</p>
+        <select id="raise_side">
+          <option value="N/A">N/A</option>
+          <option value="Right shoe (right leg is shorter)">Right shoe — right leg is shorter</option>
+          <option value="Left shoe (left leg is shorter)">Left shoe — left leg is shorter</option>
+          <option value="Both shoes (different amounts)">Both shoes — different raise amounts each side</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inlay -->
+<div class="form-section">
+  <div class="section-header"><span class="num">16</span>Insole / Inlay Prescription</div>
+  <div class="section-body">
+    <p class="field-hint" style="margin-bottom:14px;">The insole sits inside the shoe under the foot. The type of insole makes a massive difference to comfort and function, especially in high-risk feet. Remember: if you prescribe an insole, add twice its thickness to the joint girth measurement so the shoe is made deep enough to accommodate it.</p>
+    <div class="form-grid form-grid-2">
+      <div>
+        <span class="check-label-main">Insole type</span>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="inlay_flat" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Flat cushioning insole</strong>
+              <span class="check-item-hint">A flat layer of cushioning material (EVA foam, poron, microcell rubber) with no custom shaping. Provides general pressure distribution and comfort. Good for oedematous feet (a moulded insole cannot accommodate volume changes).</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="inlay_moulded" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Moulded cradle (custom-shaped insole)</strong>
+              <span class="check-item-hint">Made from a plaster or foam impression of the patient's foot. The insole is shaped exactly to the underside of the foot, distributing pressure over the maximum possible surface area. Used for pes cavus (high-arched foot — the arch does not touch a flat insole), rheumatoid arthritis, and any patient where specific pressure distribution is needed.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="inlay_tc" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Total contact insole</strong>
+              <span class="check-item-hint">A more precise version of the moulded cradle — the insole makes total contact with every part of the plantar (sole) surface, including the arch and heel, so that pressure is spread over the entire foot rather than concentrated at a few points. Mandatory for diabetic/neuropathic feet and for any patient with a plantar ulcer or Charcot deformity.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="inlay_pfp" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Partial foot prosthetic filler</strong>
+              <span class="check-item-hint">Used after partial foot amputation (one or more toes, or the front part of the foot removed). The filler occupies the space where the amputated part was, prevents the remaining foot from migrating forward into the empty space, and provides a platform for the push-off phase of walking. The shoe must be fitted over the filler in situ.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="inlay_metdome" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Metatarsal dome / pad</strong>
+              <span class="check-item-hint">A raised dome of soft material placed just behind the metatarsal heads (not under them — behind them). This elevates and spreads the metatarsal bones, reducing the pressure on the heads. Used for metatarsalgia (ball-of-foot pain) and when callus is forming under the metatarsal heads.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div>
+        <span class="check-label-main">Calliper / Orthotic Appliance</span>
+        <p class="field-hint" style="margin-bottom:8px;">Does the patient use a calliper or AFO (ankle-foot orthosis) that needs to be incorporated into or attached to the shoe?</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="cal_socket" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>Calliper socket</strong>
+              <span class="check-item-hint">A metal socket riveted into the heel of the shoe that accepts the lower end of a metal calliper. The calliper provides rigid support to the ankle and lower leg from outside the shoe.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="cal_tstrap" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>T-strap</strong>
+              <span class="check-item-hint">A leather strap attached to the shoe that passes around the ankle and attaches to the calliper upright. Used to correct a foot that deviates inward or outward (varus or valgus) — the strap pulls the ankle in the correction direction.</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="cal_dring" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>D-ring (for toe-raising spring)</strong>
+              <span class="check-item-hint">A metal ring attached to the toe cap of the shoe. A coiled spring from the calliper attaches to this ring and pulls the foot up in swing phase — used for drop foot (the foot cannot be lifted and drags on the floor).</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="cal_afo" style="margin-top:3px;accent-color:var(--teal);">
+            <span>
+              <strong>AFO accommodation (shoe made over the AFO)</strong>
+              <span class="check-item-hint">The shoe is measured with the AFO (plastic ankle-foot orthosis) in place inside the shoe. This means all measurements — particularly the girth, heel, and boot measurements — must be taken with the AFO already on the foot. The shoe is then made over the AFO, not over the bare foot.</span>
+            </span>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="field">
+          <label>Insole material &amp; density</label>
+          <p class="field-hint">Specify the material and how firm it should be. <strong>Soft (EVA / poron)</strong> = maximum cushioning, minimal support. <strong>Medium (PPT / cork):</strong> balanced cushioning and support. <strong>Firm (leather / rigid EVA)</strong>: biomechanical control, less cushioning. For diabetic/neuropathic feet: always soft or medium — never firm as the primary layer.</p>
+          <input type="text" id="inlay_mat" placeholder="e.g. Soft EVA 30 shore base, PPT top cover; OR leather-topped cork cradle">
+        </div>
+        <div class="field">
+          <label>Was an impression taken?</label>
+          <p class="field-hint">For a moulded or total contact insole, you need an impression of the foot. <strong>Plaster of Paris (POP)</strong> is the most accurate — the patient puts their foot in plaster bandage while you hold it in the correct position while it sets. <strong>Foam impression box</strong> is quicker — the patient steps into a box of foam and the footprint is captured.</p>
+          <select id="impression">
+            <option value="No impression taken">No impression taken — flat insole only</option>
+            <option value="Plaster of Paris impression">Plaster of Paris impression — most accurate, sent to manufacturer</option>
+            <option value="Foam impression box">Foam impression box — quick, suitable for mild-to-moderate deformity</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Clinical goal -->
+<div class="form-section">
+  <div class="section-header"><span class="num">17</span>Clinical Goal &amp; Instructions to Bootmaker</div>
+  <div class="section-body">
+    <div class="form-grid form-grid-1">
+      <div class="field">
+        <label>Primary clinical objective (what must this shoe achieve?)</label>
+        <p class="field-hint">In plain language, what is this shoe supposed to do for the patient? This is the most important statement on the job card — it tells the bootmaker the purpose of every design decision. For example: "Protect neuropathic right foot from pressure damage — shoe must be seam-free internally, no toe puff, extra depth throughout, total contact insole. Accommodate 18 mm HAV prominence on R 1st MTH without seam pressure. Correct 22 mm LLD — heel raise 22 mm + MTH raise 11 mm on right side."</p>
+        <textarea id="clinical_goal" rows="4" placeholder="e.g. Offload active plantar ulcer right 2nd metatarsal head. Accommodate all 5 toes (clawed bilaterally). Correct 20mm LLD — raise on left shoe."></textarea>
+      </div>
+      <div class="field">
+        <label>Special instructions to the bootmaker / manufacturer</label>
+        <p class="field-hint">Anything specific the bootmaker needs to know that is not covered by the form above. This could include: "Please contact me before starting if the measurements seem unusual", "I will be present for the trial fitting", "Patient is very self-conscious — please make the shoe as normal-looking as possible while meeting clinical requirements", or specific technical details about a calliper interface.</p>
+        <textarea id="special_instructions" rows="3" placeholder="e.g. Patient will attend for trial fitting — do not add outer sole until fitted. Please keep styling as standard as possible."></textarea>
+      </div>
+      <div class="field">
+        <label>Trial fitting required?</label>
+        <p class="field-hint">A trial fitting means the shoe is made to the upper construction stage only (the upper is formed and lasted, but the outer sole is not yet permanently attached). The patient then comes in to try the shoe, adjustments are marked and sent back to the manufacturer, and only then is the sole attached. This is strongly recommended for all bespoke and modular footwear — it catches problems before they are permanently fixed in the shoe. For stock shoe modifications, a trial fitting is less critical.</p>
+        <select id="fitting_stage">
+          <option value="Yes — upper only, no outer sole until fitted">Yes — upper only. Do not attach outer sole until trial fitting completed</option>
+          <option value="No — complete item to prescription">No — complete the shoe to prescription; I will adjust at delivery</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-outline" onclick="switchTab('measurements')">← Back</button>
+  <button class="btn btn-green" onclick="generateJobCard()">⚡ Generate Job Card →</button>
+</div>
+</div><!-- /prescription-tab -->
+
+<!-- ═══════════ TAB 4 — JOB CARD ═══════════ -->
+<div id="jobcard-tab" class="tab-panel">
+<div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+<div id="jobcard-empty" style="text-align:center;padding:60px 20px;color:var(--slate);">
+  <p style="font-family:var(--font-mono);font-size:.9rem;margin-bottom:10px;">No job card generated yet.</p>
+  <p style="font-size:.84rem;">Complete the assessment and prescription tabs, then click <strong>Generate Job Card</strong>.</p>
+</div>
+
+<div id="jobcard-output"></div>
+
+<div id="jobcard-actions" style="display:none;margin-top:20px;">
+  <div class="actions">
+    <button class="btn btn-primary" onclick="window.print()">🖨 Print Job Card</button>
+    <button class="btn btn-secondary" onclick="downloadJobCard()">⬇ Download HTML</button>
+    <button class="btn btn-outline" onclick="copyJobCardText()">📋 Copy Text for Email</button>
+    <button class="btn btn-outline" onclick="switchTab('prescription')">← Edit Prescription</button>
+  </div>
+</div>
+</div><!-- /jobcard-tab -->
+
+</div><!-- /main-container -->
+
+<!-- ═══════════ MEASUREMENT DIAGRAM SVG ═══════════ -->
+<svg id="measurement-svg-template" style="display:none" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1F7A8C"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+      <path d="M8,0 L8,6 L0,3 z" fill="#1F7A8C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="560" fill="#EBF2F7" rx="8"/>
+  <text x="450" y="30" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#1B3A6B" font-weight="600">FOOT MEASUREMENT REFERENCE DIAGRAM (RIGHT FOOT — Plantar View + Lateral View)</text>
+
+  <!-- ═══ LEFT PANEL: PLANTAR (BOTTOM) VIEW ═══ -->
+  <text x="225" y="58" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#4E6E8E">PLANTAR VIEW (from below)</text>
+
+  <!-- Foot outline — plantar -->
+  <g transform="translate(225,290) rotate(0)">
+    <!-- Heel -->
+    <ellipse cx="0" cy="190" rx="52" ry="68" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2.5"/>
+    <!-- Midfoot -->
+    <path d="M-52,190 Q-58,80 -50,0 L50,0 Q58,80 52,190 Z" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2.5"/>
+    <!-- Forefoot ball -->
+    <ellipse cx="0" cy="0" rx="68" ry="30" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2.5"/>
+    <!-- Toes -->
+    <!-- 1st toe (big) -->
+    <ellipse cx="-52" cy="-55" rx="18" ry="35" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+    <!-- 2nd toe -->
+    <ellipse cx="-24" cy="-62" rx="13" ry="38" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+    <!-- 3rd toe -->
+    <ellipse cx="2" cy="-60" rx="12" ry="36" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+    <!-- 4th toe -->
+    <ellipse cx="26" cy="-55" rx="11" ry="32" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+    <!-- 5th toe -->
+    <ellipse cx="47" cy="-46" rx="10" ry="26" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+
+    <!-- MTH knuckle markers -->
+    <circle cx="-52" cy="0" r="5" fill="#1B3A6B" opacity="0.6"/>
+    <circle cx="52" cy="0" r="5" fill="#1B3A6B" opacity="0.6"/>
+    <text cx="-52" cy="0" font-size="8" fill="#1B3A6B"></text>
+
+    <!-- Heel-to-ball line — medial -->
+    <line x1="-52" y1="0" x2="-52" y2="258" stroke="#1F7A8C" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <!-- Heel-to-ball line — lateral -->
+    <line x1="52" y1="0" x2="52" y2="258" stroke="#1A6B3A" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+    <!-- Heel width brace -->
+    <line x1="-52" y1="258" x2="52" y2="258" stroke="#9B2020" stroke-width="2"/>
+    <line x1="-52" y1="253" x2="-52" y2="263" stroke="#9B2020" stroke-width="2"/>
+    <line x1="52" y1="253" x2="52" y2="263" stroke="#9B2020" stroke-width="2"/>
+
+    <!-- Ball width brace -->
+    <line x1="-68" y1="15" x2="68" y2="15" stroke="#C07A00" stroke-width="2"/>
+    <line x1="-68" y1="10" x2="-68" y2="20" stroke="#C07A00" stroke-width="2"/>
+    <line x1="68" y1="10" x2="68" y2="20" stroke="#C07A00" stroke-width="2"/>
+
+    <!-- Length brace — overall -->
+    <line x1="80" y1="-90" x2="80" y2="258" stroke="#1B3A6B" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr2)"/>
+  </g>
+
+  <!-- Labels plantar -->
+  <text x="118" y="240" font-family="DM Sans,sans-serif" font-size="10" fill="#9B2020" font-weight="600">Heel width</text>
+  <text x="340" y="204" font-family="DM Sans,sans-serif" font-size="10" fill="#C07A00" font-weight="600">Ball joint width</text>
+  <text x="315" y="320" font-family="DM Sans,sans-serif" font-size="10" fill="#1B3A6B" font-weight="600">Overall length</text>
+  <text x="60" y="284" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">Heel-to-ball</text>
+  <text x="60" y="294" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">(medial)</text>
+  <text x="248" y="284" font-family="DM Sans,sans-serif" font-size="9" fill="#1A6B3A">Heel-to-ball</text>
+  <text x="248" y="294" font-family="DM Sans,sans-serif" font-size="9" fill="#1A6B3A">(lateral)</text>
+  <!-- Girth label -->
+  <text x="100" y="224" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">← Joint girth (around here)</text>
+  <text x="110" y="248" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">← Waist girth</text>
+  <text x="110" y="272" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">← Instep girth</text>
+
+  <!-- Girth tape lines -->
+  <line x1="170" y1="222" x2="200" y2="222" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="175" y1="246" x2="200" y2="246" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="175" y1="270" x2="200" y2="270" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- MTH label -->
+  <text x="150" y="302" font-family="DM Sans,sans-serif" font-size="9" fill="#1B3A6B">1st MTH</text>
+  <text x="218" y="302" font-family="DM Sans,sans-serif" font-size="9" fill="#1B3A6B">5th MTH</text>
+
+  <!-- ═══ RIGHT PANEL: LATERAL (SIDE) VIEW ═══ -->
+  <text x="650" y="58" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#4E6E8E">LATERAL VIEW (from outside)</text>
+
+  <g transform="translate(490,480)">
+    <!-- Sole line -->
+    <line x1="0" y1="0" x2="330" y2="0" stroke="#1B3A6B" stroke-width="3"/>
+
+    <!-- Foot profile — lateral side -->
+    <path d="
+      M30,0
+      Q30,-15 50,-25
+      Q80,-38 110,-40
+      Q160,-55 200,-50
+      Q240,-45 260,-30
+      Q290,-15 310,-5
+      Q320,-2 320,0
+      Q270,0 30,0 Z
+    " fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2.5"/>
+
+    <!-- Heel shape -->
+    <path d="M30,0 Q10,0 5,-20 Q0,-50 20,-75 Q35,-90 50,-80 Q65,-65 60,-40 Q58,-28 50,-25" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2.5"/>
+
+    <!-- Arch suggestion -->
+    <path d="M80,0 Q130,-8 160,-20" stroke="#1B3A6B" stroke-width="1.5" fill="none" stroke-dasharray="4,3" opacity="0.5"/>
+
+    <!-- 1st toe -->
+    <path d="M300,-8 Q315,-18 320,-12 Q322,-5 312,0" fill="#C9DCE8" stroke="#1B3A6B" stroke-width="2"/>
+
+    <!-- Ankle bone marker -->
+    <circle cx="55" cy="-65" r="8" fill="none" stroke="#9B2020" stroke-width="2"/>
+    <text x="5" y="-70" font-family="DM Sans,sans-serif" font-size="9" fill="#9B2020">Med. malleolus</text>
+
+    <!-- Height measurements -->
+    <!-- Dorsum height -->
+    <line x1="160" y1="0" x2="160" y2="-48" stroke="#1A6B3A" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="155" y1="-48" x2="165" y2="-48" stroke="#1A6B3A" stroke-width="2"/>
+    <text x="165" y="-44" font-family="DM Sans,sans-serif" font-size="9" fill="#1A6B3A">Dorsum height</text>
+
+    <!-- Toe height -->
+    <line x1="310" y1="0" x2="310" y2="-14" stroke="#C07A00" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="305" y1="-14" x2="315" y2="-14" stroke="#C07A00" stroke-width="2"/>
+    <text x="318" y="-10" font-family="DM Sans,sans-serif" font-size="9" fill="#C07A00">Toe height</text>
+
+    <!-- Heel height -->
+    <line x1="30" y1="0" x2="30" y2="-95" stroke="#1F7A8C" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="25" y1="-95" x2="35" y2="-95" stroke="#1F7A8C" stroke-width="2"/>
+    <text x="38" y="-100" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">Malleolus ht</text>
+    <text x="38" y="-90" font-family="DM Sans,sans-serif" font-size="9" fill="#1F7A8C">(boot height ref)</text>
+
+    <!-- Overall length label -->
+    <line x1="5" y1="12" x2="320" y2="12" stroke="#1B3A6B" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arr2)"/>
+    <text x="155" y="22" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#1B3A6B">Overall length (seated + standing)</text>
+
+    <!-- Seated vs standing indicator -->
+    <line x1="280" y1="-8" x2="335" y2="-8" stroke="#9B2020" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="338" y="-5" font-family="DM Sans,sans-serif" font-size="8" fill="#9B2020">Standing</text>
+    <line x1="280" y1="-14" x2="335" y2="-14" stroke="#9B2020" stroke-width="1"/>
+    <text x="338" y="-11" font-family="DM Sans,sans-serif" font-size="8" fill="#9B2020">Seated</text>
+    <text x="338" y="-19" font-family="DM Sans,sans-serif" font-size="8" fill="#9B2020">Elongation ↑↑</text>
+
+    <!-- Long heel / Short heel -->
+    <path d="M5,-40 Q-10,-40 -10,-20 Q-10,0 5,0" stroke="#C07A00" stroke-width="1.5" fill="none" stroke-dasharray="4,2"/>
+    <text x="-8" y="-50" font-family="DM Sans,sans-serif" font-size="8" fill="#C07A00">Long heel</text>
+    <text x="-8" y="-40" font-family="DM Sans,sans-serif" font-size="8" fill="#C07A00">girth →</text>
+
+    <path d="M5,-30 Q-20,-30 -20,-15 Q-20,0 5,0" stroke="#1A6B3A" stroke-width="1.5" fill="none" stroke-dasharray="4,2" opacity="0.7"/>
+    <text x="-22" y="-32" font-family="DM Sans,sans-serif" font-size="8" fill="#1A6B3A">Short heel</text>
+    <text x="-22" y="-22" font-family="DM Sans,sans-serif" font-size="8" fill="#1A6B3A">girth →</text>
+  </g>
+
+  <!-- LEGEND -->
+  <rect x="460" y="480" width="440" height="70" rx="5" fill="white" stroke="#CBD8E6" stroke-width="1"/>
+  <text x="470" y="495" font-family="IBM Plex Mono,monospace" font-size="9" fill="#1B3A6B" font-weight="600">COLOUR KEY</text>
+  <rect x="470" y="500" width="12" height="8" fill="#1B3A6B"/>
+  <text x="486" y="508" font-family="DM Sans,sans-serif" font-size="9" fill="#2D2D2D">Overall length / Heel-to-ball</text>
+  <rect x="470" y="514" width="12" height="8" fill="#C07A00"/>
+  <text x="486" y="522" font-family="DM Sans,sans-serif" font-size="9" fill="#2D2D2D">Ball width / Toe height / Long heel girth</text>
+  <rect x="470" y="528" width="12" height="8" fill="#1F7A8C"/>
+  <text x="486" y="536" font-family="DM Sans,sans-serif" font-size="9" fill="#2D2D2D">Girth measurements / Heel height reference</text>
+  <rect x="470" y="542" width="12" height="8" fill="#9B2020"/>
+  <text x="486" y="550" font-family="DM Sans,sans-serif" font-size="9" fill="#2D2D2D">Heel width / Medial malleolus / Elongation</text>
+  <rect x="630" y="500" width="12" height="8" fill="#1A6B3A"/>
+  <text x="646" y="508" font-family="DM Sans,sans-serif" font-size="9" fill="#2D2D2D">Dorsum height / Short heel girth</text>
+</svg>
+
+<script>
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────────
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(name+'-tab').classList.add('active');
+  const tabs=['assessment','measurements','prescription','jobcard'];
+  document.querySelectorAll('.tab')[tabs.indexOf(name)].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── AUTO CALCULATIONS ─────────────────────────────────────────────────────────
+function calcElongation(){
+  const sr=+v('len_seat_r'), sl=+v('len_seat_l');
+  const wr=+v('len_stand_r'), wl=+v('len_stand_l');
+  if(sr&&wr) document.getElementById('elong_r').value=(wr-sr)+' mm';
+  if(sl&&wl) document.getElementById('elong_l').value=(wl-sl)+' mm';
+}
+function calcOrthoDep(){
+  const dr=+v('ortho_depth_r'), dl=+v('ortho_depth_l');
+  if(dr) document.getElementById('ortho_add_r').value=(dr*2)+' mm (add to joint girth)';
+  if(dl) document.getElementById('ortho_add_l').value=(dl*2)+' mm (add to joint girth)';
+}
+function calcLLD(){
+  const r=+v('lld_xiph_r'), l=+v('lld_xiph_l');
+  if(r&&l){ const d=Math.abs(r-l); document.getElementById('lld_diff').value=d; updateFlags(); }
+}
+function calcRaise(){
+  const h=+v('raise_heel');
+  if(h){ document.getElementById('raise_mth').value=Math.round(h*0.5); }
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function v(id){ const el=document.getElementById(id); if(!el) return ''; if(el.type==='checkbox') return el.checked; return el.value||''; }
+function checked(id){ return document.getElementById(id)?.checked||false; }
+function updateFlags(){}
+
+// ── GENERATE JOB CARD ─────────────────────────────────────────────────────────
+function generateJobCard(){
+  const jobDate=new Date().toLocaleDateString('en-ZA',{year:'numeric',month:'long',day:'numeric'});
+  const jobRef=v('jc_number')||('JC-'+Date.now().toString().slice(-6));
+
+  // Flags
+  const flags=[];
+  if(checked('flag_dm'))       flags.push({t:'DIABETES — HIGH RISK FOOT',c:'critical'});
+  if(checked('flag_neuro'))    flags.push({t:'NEUROPATHY — REDUCED SENSATION',c:'critical'});
+  if(checked('flag_ulcer')||v('ulcer_status').includes('Active')) flags.push({t:'ACTIVE / PREVIOUS ULCERATION',c:'critical'});
+  if(checked('flag_pvd'))      flags.push({t:'POOR CIRCULATION (PVD)',c:'critical'});
+  if(checked('flag_burns'))    flags.push({t:'BURNS / SKIN GRAFTS',c:'warning'});
+  if(checked('flag_ra'))       flags.push({t:'RHEUMATOID ARTHRITIS',c:'warning'});
+  if(checked('flag_oedema'))   flags.push({t:'OEDEMA / SWOLLEN FEET',c:'warning'});
+  if(checked('flag_neuromusc'))flags.push({t:'NEUROLOGICAL CONDITION',c:'warning'});
+  if(checked('flag_amp'))      flags.push({t:'PARTIAL / FULL FOOT AMPUTATION',c:'warning'});
+  if(v('arch_r')==='Pes Cavus'||v('arch_l')==='Pes Cavus') flags.push({t:'PES CAVUS (HIGH ARCH)',c:'info'});
+  if(v('arch_r')==='Pes Planus'||v('arch_l')==='Pes Planus') flags.push({t:'PES PLANUS (FLAT FOOT)',c:'info'});
+  if(v('hallux_r').includes('Valgus')||v('hallux_l').includes('Valgus')) flags.push({t:'HALLUX VALGUS (BUNION)',c:'info'});
+  if(v('hallux_r').includes('Rigidus')||v('hallux_l').includes('Rigidus')) flags.push({t:'HALLUX RIGIDUS (STIFF BIG TOE)',c:'info'});
+  if(v('toes_r')!=='Normal'||v('toes_l')!=='Normal') flags.push({t:'DIGIT DEFORMITY ('+v('toes_r')+(v('toes_l')!==v('toes_r')?'/'+v('toes_l'):'')+')',c:'info'});
+  if(v('ankle_r').includes('Equinus')||v('ankle_l').includes('Equinus')) flags.push({t:'EQUINUS (FIXED ANKLE)',c:'warning'});
+  if(v('lld')!=='No') flags.push({t:'LEG LENGTH DISCREPANCY — '+v('lld_diff')+'mm',c:'warning'});
+
+  // Auto-instructions
+  const instrs=[];
+  const elR=+v('len_stand_r')-(+v('len_seat_r')), elL=+v('len_stand_l')-(+v('len_seat_l'));
+  if(elR>10||elL>10) instrs.push('ELONGATION ALLOWANCE: Add '+(Math.max(elR,elL))+' mm to last length — significant foot elongation under load detected. Foot spreads this much when patient stands.');
+  if(checked('ub_extradepth'))  instrs.push('FULL-LENGTH EXTRA DEPTH throughout entire shoe — custom insole/orthotic is prescribed; without this the foot will be pushed up and toes will press on the shoe roof.');
+  if(checked('ub_toedepth'))    instrs.push('EXTRA DEPTH: toe box area only — digit deformities require clearance over the toes. Standard depth will press on the prominent joints.');
+  if(checked('ub_notopuff'))    instrs.push('NO TOE PUFF / NO STIFFENED TOE CAP — at-risk skin or prominent toes; any hard section at the toe tip will cause pressure damage the patient may not feel.');
+  if(checked('ub_widebox'))     instrs.push('WIDE TOE BOX — forefoot wider than standard; shoe must not constrict the toes laterally.');
+  if(v('blocking'))             instrs.push('BLOCKING INSTRUCTION: '+v('blocking'));
+  if(v('hav_notes'))            instrs.push('DEFORMITY ACCOMMODATION: '+v('hav_notes'));
+  if(checked('ub_firmctr'))     instrs.push('FIRM HEEL COUNTER — essential for rearfoot control; counter must be rigid and snug around the heel. Do not soften or omit.');
+  if(checked('ub_softctr'))     instrs.push('SOFTENED / PADDED HEEL COUNTER — prominent posterior heel or fragile skin at counter rim; reduce rigidity and pad Achilles zone.');
+  if(checked('ub_extmed'))      instrs.push('EXTENDED MEDIAL HEEL COUNTER — extend forward on inner side to navicular/talar head level to prevent arch collapse (pes planus / rearfoot valgus).');
+  if(checked('ub_padcol'))      instrs.push('PADDED COLLAR / TOP LINE — soft padding at the top edge of the shoe to protect the malleoli and Achilles tendon from the rim pressure.');
+  if(checked('ub_seamfree'))    instrs.push('SEAM-FREE VAMP INTERIOR AND FULL SEAM-FREE LINING — no internal stitching ridges anywhere. At-risk / neuropathic patient cannot detect pressure damage from seams.');
+  if(checked('ub_lowopen'))     instrs.push('WIDE / LOW THROAT OPENING — entry opening must be wide enough for foot to slide in without forced ankle dorsiflexion; restricted ankle movement or equinus present.');
+  if(checked('ub_havrelief'))   instrs.push('BUNION POCKET / RELIEF CUT — shape a pocket in the medial upper to accommodate the HAV prominence without any direct pressure on the bunion. Mark position from foot outline.');
+  if(checked('sol_rocker_toe'))        instrs.push('TOE-ONLY ROCKER SOLE: apex positioned immediately proximal to (just behind) the 1st MTPJ. MUST add: (1) rigid shank through full sole length and (2) compensating heel piece to restore balance.');
+  if(checked('sol_rocker_forefoot'))   instrs.push('FOREFOOT ROCKER SOLE: apex at metatarsal head level. MUST add: (1) rigid shank and (2) compensating heel piece. Reduces MTH plantar pressure by approx 30–50%.');
+  if(checked('sol_rocker_heel2toe'))   instrs.push('HEEL-TO-TOE ROCKER SOLE: entire sole curved from heel to toe. MUST add: (1) full-length rigid shank and (2) compensating heel piece. Used for fused ankle, equinus, or large LLD raise.');
+  if(v('rocker_apex'))                 instrs.push('ROCKER APEX POSITION: '+v('rocker_apex'));
+  if(checked('sol_medwedge'))   instrs.push('MEDIAL WEDGE — thicker on inner side of sole; corrects rearfoot valgus (inward-rolling heel) and pes planus.');
+  if(checked('sol_latwedge'))   instrs.push('LATERAL WEDGE — thicker on outer side of sole; corrects rearfoot varus (outward-rolling heel) and pes cavus.');
+  if(checked('sol_medflare'))   instrs.push('MEDIAL HEEL FLARE — widen base of sole on inner heel side to improve medial stability without significant height addition.');
+  if(checked('sol_latflare'))   instrs.push('LATERAL HEEL FLARE — widen base of sole on outer heel side to improve lateral stability.');
+  if(checked('sol_sach'))       instrs.push('SACH HEEL (Solid Ankle Cushion Heel) — compressible rubber/foam wedge at posterior heel for shock absorption at heel strike; important on raised shoe for LLD.');
+  if(checked('sol_metbar'))     instrs.push('METATARSAL BAR — transverse bar across sole just proximal to metatarsal heads to offload MTH plantar pressure without full rocker modification.');
+  if(checked('sol_shank'))      instrs.push('RIGID SHANK / CARBON FIBRE PLATE — prevent any shoe flexion; essential where rocker sole is prescribed. Without this the rocker effect is lost.');
+  if(checked('sol_comp'))       instrs.push('COMPENSATING HEEL PIECE — add heel height to restore balance after rocker sole raises the forefoot. Patient will feel they are falling forward without this.');
+  const rh=v('raise_heel'), rm=v('raise_mth'), rt=v('raise_toe');
+  if(rh||rm) instrs.push('LEG LENGTH RAISE on '+v('raise_side')+': Heel '+( rh||'0')+' mm | Ball of foot (MTH) '+(rm||'0')+' mm | Toe tip '+(rt||'0')+' mm | Type: '+v('raise_type')+'. Recheck pelvic level at fitting with blocks.');
+  const inlays=[];
+  if(checked('inlay_flat')) inlays.push('Flat cushioning insole');
+  if(checked('inlay_moulded')) inlays.push('Moulded cradle insole');
+  if(checked('inlay_tc')) inlays.push('Total contact insole (mandatory for neuropathic / Charcot foot)');
+  if(checked('inlay_pfp')) inlays.push('Partial foot prosthetic filler');
+  if(checked('inlay_metdome')) inlays.push('Metatarsal dome/pad (position just proximal to MTHs)');
+  if(inlays.length) instrs.push('INSOLE: '+inlays.join(' + ')+(v('inlay_mat')?' — Material: '+v('inlay_mat'):''));
+  const od=+v('ortho_depth_r')||+v('ortho_depth_l');
+  if(od) instrs.push('INSOLE DEPTH ADDITION: Add '+(od*2)+' mm to joint girth measurement (2 × insole thickness of '+od+' mm) to ensure shoe has enough internal volume.');
+  const cals=[];
+  if(checked('cal_socket')) cals.push('Calliper socket (riveted into heel)');
+  if(checked('cal_tstrap')) cals.push('T-strap');
+  if(checked('cal_dring')) cals.push('D-ring at toe cap');
+  if(checked('cal_afo')) cals.push('AFO accommodation (all measurements taken over AFO in situ)');
+  if(cals.length) instrs.push('CALLIPER / APPLIANCE: '+cals.join(', '));
+  if(v('special_instructions')) instrs.push('SPECIAL INSTRUCTIONS: '+v('special_instructions'));
+
+  // Critical box
+  const critFlags=flags.filter(f=>f.c==='critical');
+  const critHTML=critFlags.length?`<div class="critical-box"><h4>⚠ High-Risk Patient — Read Before Starting</h4><p>${critFlags.map(f=>f.t).join(' | ')}<br>These conditions mean the patient cannot feel pressure damage or heal easily from skin injuries. The shoe interior must be smooth, seam-free, and precisely fitted. Errors in fit can cause ulceration and amputation. If in doubt about any measurement or specification — contact the prescribing clinician before proceeding.</p></div>`:'';
+
+  // Foot findings
+  function defRow(s){
+    const items=[];
+    const a=v('arch_'+s); if(a!=='Neutral') items.push(a);
+    const r=v('rear_'+s); if(r!=='Neutral') items.push('Rearfoot '+r);
+    const h=v('hallux_'+s); if(h!=='Normal') items.push(h);
+    const t=v('toes_'+s); if(t!=='Normal') items.push('Toes: '+t);
+    const ak=v('ankle_'+s); if(ak!=='Normal') items.push(ak);
+    const p=v('prom_'+s); if(p) items.push('Prominences: '+p);
+    const am=v('amp_'+s); if(am) items.push('Amputation: '+am);
+    return items.length?items.join(' | '):'Within normal limits';
+  }
+
+  // Measurements
+  function mRow(lbl,r,l){
+    if(!r&&!l) return '';
+    return `<div class="jc-row"><div class="jc-key">${lbl}</div><div class="jc-val">Right: ${r||'—'} mm &nbsp;&nbsp;&nbsp; Left: ${l||'—'} mm</div></div>`;
+  }
+
+  const measRows=[
+    mRow('Length (seated)',v('len_seat_r'),v('len_seat_l')),
+    mRow('Length (standing)',v('len_stand_r'),v('len_stand_l')),
+    mRow('Elongation',String((+v('len_stand_r')-(+v('len_seat_r')))||''),String((+v('len_stand_l')-(+v('len_seat_l')))||'')),
+    mRow('Heel-to-ball (lateral)',v('h2b_lat_r'),v('h2b_lat_l')),
+    mRow('Heel-to-ball (medial)',v('h2b_med_r'),v('h2b_med_l')),
+    mRow('Ball joint width',v('jt_width_r'),v('jt_width_l')),
+    mRow('Heel width',v('heel_width_r'),v('heel_width_l')),
+    mRow('Joint girth',v('girth_jt_r'),v('girth_jt_l')),
+    mRow('Waist girth',v('girth_wt_r'),v('girth_wt_l')),
+    mRow('Instep girth',v('girth_in_r'),v('girth_in_l')),
+    mRow('Long heel girth',v('girth_lh_r'),v('girth_lh_l')),
+    mRow('Short heel girth',v('girth_sh_r'),v('girth_sh_l')),
+    mRow('Dorsum height',v('ht_dorsum_r'),v('ht_dorsum_l')),
+    mRow('1st toe height',v('ht_toe1_r'),v('ht_toe1_l')),
+    mRow('Prominent deformity height',v('ht_prom_r'),v('ht_prom_l')),
+    mRow('Malleolar circumference',v('boot_mall_r'),v('boot_mall_l')),
+    mRow('Ankle circumference',v('boot_ank_r'),v('boot_ank_l')),
+    mRow('Boot upper height',v('boot_ht_r'),v('boot_ht_l')),
+  ].filter(Boolean).join('')||'<div class="jc-row"><div class="jc-val" style="color:var(--slate);font-style:italic;">No measurements entered</div></div>';
+
+  // Fastening / upper / sole
+  const fastenings=[];
+  if(checked('fast_lace')) fastenings.push('Lace — Blucher/Gibson style');
+  if(checked('fast_velcro')) fastenings.push('Velcro straps');
+  if(checked('fast_zip')) fastenings.push('Zip (inner side)');
+  if(checked('fast_buckle')) fastenings.push('Buckle');
+
+  const upperFeats=[];
+  if(checked('ub_extradepth')) upperFeats.push('Full-length extra depth');
+  if(checked('ub_toedepth')) upperFeats.push('Extra depth (toe box only)');
+  if(checked('ub_notopuff')) upperFeats.push('NO TOE PUFF');
+  if(checked('ub_widebox')) upperFeats.push('Wide toe box');
+  if(checked('ub_firmctr')) upperFeats.push('Firm counter');
+  if(checked('ub_softctr')) upperFeats.push('Softened counter');
+  if(checked('ub_extmed')) upperFeats.push('Extended medial counter');
+  if(checked('ub_padcol')) upperFeats.push('Padded collar');
+  if(checked('ub_seamfree')) upperFeats.push('Seam-free interior');
+  if(checked('ub_padtongue')) upperFeats.push('Padded tongue');
+  if(checked('ub_lowopen')) upperFeats.push('Wide/low entry opening');
+  if(checked('ub_havrelief')) upperFeats.push('HAV bunion pocket');
+
+  const soleFeats=[];
+  if(checked('sol_rocker_toe')) soleFeats.push('Toe-only rocker');
+  if(checked('sol_rocker_forefoot')) soleFeats.push('Forefoot rocker');
+  if(checked('sol_rocker_heel2toe')) soleFeats.push('Heel-to-toe rocker');
+  if(checked('sol_medwedge')) soleFeats.push('Medial wedge');
+  if(checked('sol_latwedge')) soleFeats.push('Lateral wedge');
+  if(checked('sol_medflare')) soleFeats.push('Medial heel flare');
+  if(checked('sol_latflare')) soleFeats.push('Lateral heel flare');
+  if(checked('sol_sach')) soleFeats.push('SACH heel');
+  if(checked('sol_metbar')) soleFeats.push('Metatarsal bar');
+  if(checked('sol_shank')) soleFeats.push('Rigid shank');
+  if(checked('sol_comp')) soleFeats.push('Compensating heel piece');
+
+  // SVG
+  const svgEl=document.getElementById('measurement-svg-template');
+  const svgHTML=svgEl?svgEl.outerHTML.replace('id="measurement-svg-template"','id="measurement-svg-output" style=""'):'';
+
+  const html=`
+  <div class="jc-header">
+    <div class="jc-title">Orthopaedic Footwear Job Card</div>
+    <div class="jc-meta">
+      Job Card No.: <strong style="color:white">${jobRef}</strong> &nbsp;|&nbsp; Date: ${jobDate} &nbsp;|&nbsp; WC Orthotics &amp; Prosthetics Centre
+    </div>
+  </div>
+  <div class="jc-body">
+
+    ${critHTML}
+
+    <div class="jc-section">
+      <div class="jc-section-title">Patient &amp; Clinician</div>
+      <div class="jc-section-body">
+        <div class="jc-row"><div class="jc-key">Patient Name</div><div class="jc-val">${v('pt_name')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Date of Birth</div><div class="jc-val">${v('pt_dob')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">File Number</div><div class="jc-val">${v('pt_file')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Assessment Date</div><div class="jc-val">${v('pt_date')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Prescribing Clinician</div><div class="jc-val">${v('pt_clinician')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Referring Practitioner</div><div class="jc-val">${v('pt_ref')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Primary Diagnosis</div><div class="jc-val">${v('hx_primary')||'—'}</div></div>
+        ${v('hx_allergies')?`<div class="jc-row"><div class="jc-key" style="color:var(--red);">⚠ MATERIAL ALLERGIES</div><div class="jc-val" style="color:var(--red);font-weight:600;">${v('hx_allergies')}</div></div>`:''}
+      </div>
+    </div>
+
+    ${flags.length?`<div class="jc-section"><div class="jc-section-title">Clinical Risk Flags</div><div class="jc-section-body"><div class="flag-list">${flags.map(f=>`<span class="flag flag-${f.c}">${f.t}</span>`).join('')}</div></div></div>`:''}
+
+    <div class="jc-section">
+      <div class="jc-section-title">Foot Findings</div>
+      <div class="jc-section-body">
+        <div class="jc-row"><div class="jc-key">Right Foot</div><div class="jc-val">${defRow('r')}</div></div>
+        <div class="jc-row"><div class="jc-key">Left Foot</div><div class="jc-val">${defRow('l')}</div></div>
+        ${v('deformity_notes')?`<div class="jc-row"><div class="jc-key">Additional Notes</div><div class="jc-val">${v('deformity_notes')}</div></div>`:''}
+        ${v('skin_quality')&&v('skin_quality')!=='Normal'?`<div class="jc-row"><div class="jc-key">Skin Condition</div><div class="jc-val">${v('skin_quality')}</div></div>`:''}
+        ${v('ulcer_status')&&v('ulcer_status')!=='None visible'?`<div class="jc-row"><div class="jc-key" style="color:var(--red);">⚠ ULCER / WOUND</div><div class="jc-val" style="color:var(--red);">${v('ulcer_status')} — ${v('ulcer_detail')||'see clinical notes'}</div></div>`:''}
+        ${v('lld')!=='No'?`<div class="jc-row"><div class="jc-key">Leg Length Diff.</div><div class="jc-val">${v('lld')} — ${v('lld_diff')||'see measurements'} mm — Shorter: ${v('lld_side')}</div></div>`:''}
+      </div>
+    </div>
+
+    <div class="jc-section">
+      <div class="jc-section-title">Measurements (BS 5943 — all in mm)</div>
+      <div class="jc-section-body">
+        ${measRows}
+        ${od?`<div class="jc-row"><div class="jc-key">Insole depth addition</div><div class="jc-val">Add ${od*2} mm to joint girth (2 × ${od} mm insole thickness)</div></div>`:''}
+      </div>
+    </div>
+
+    <div class="jc-section">
+      <div class="jc-section-title">Prescription Summary</div>
+      <div class="jc-section-body">
+        <div class="jc-row"><div class="jc-key">Type</div><div class="jc-val">${v('fw_category')} — ${v('fw_style_rx')}</div></div>
+        <div class="jc-row"><div class="jc-key">Manufacturer / Last</div><div class="jc-val">${v('manufacturer')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Heel Height</div><div class="jc-val">${v('heel_ht_rx')||'24'} mm</div></div>
+        <div class="jc-row"><div class="jc-key">Upper Material</div><div class="jc-val">${v('upper_mat')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Lining</div><div class="jc-val">${v('lining')||'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Fastening</div><div class="jc-val">${fastenings.length?fastenings.join(' / '):'—'}</div></div>
+        <div class="jc-row"><div class="jc-key">Upper Features</div><div class="jc-val">${upperFeats.length?upperFeats.join(' | '):'Standard'}</div></div>
+        <div class="jc-row"><div class="jc-key">Sole Modifications</div><div class="jc-val">${soleFeats.length?soleFeats.join(' | '):'Standard sole — no modifications'}</div></div>
+        ${v('rocker_apex')?`<div class="jc-row"><div class="jc-key">Rocker Apex</div><div class="jc-val">${v('rocker_apex')}</div></div>`:''}
+        ${(rh||rm)?`<div class="jc-row"><div class="jc-key">Leg Length Raise</div><div class="jc-val">${v('raise_side')}: Heel ${rh||0} mm | MTH ${rm||0} mm | Toe ${rt||0} mm | ${v('raise_type')}</div></div>`:''}
+        ${inlays.length?`<div class="jc-row"><div class="jc-key">Insole</div><div class="jc-val">${inlays.join(' + ')}${v('inlay_mat')?' — '+v('inlay_mat'):''}</div></div>`:''}
+        ${v('impression')!=='No impression taken'?`<div class="jc-row"><div class="jc-key">Impression</div><div class="jc-val">${v('impression')}</div></div>`:''}
+        ${cals.length?`<div class="jc-row"><div class="jc-key">Calliper / AFO</div><div class="jc-val">${cals.join(', ')}</div></div>`:''}
+        <div class="jc-row"><div class="jc-key">Trial Fitting</div><div class="jc-val">${v('fitting_stage')||'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="jc-section">
+      <div class="jc-section-title">Clinical Objective</div>
+      <div class="jc-section-body">
+        <div class="jc-row"><div class="jc-key">Goal</div><div class="jc-val">${v('clinical_goal')||'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="instructions-block">
+      <h4>Technical Instructions to Bootmaker / Manufacturer</h4>
+      ${instrs.length?instrs.map(i=>`<div class="instr-item"><span class="instr-arrow">→</span><span>${i}</span></div>`).join(''):'<div class="instr-item"><span class="instr-arrow">→</span><span>No specific auto-generated instructions. Refer to prescription summary above and clinical goal.</span></div>'}
+    </div>
+
+    <div class="diagram-wrap">
+      <h4>Measurement Reference Diagram</h4>
+      ${svgHTML}
+      <p style="font-size:.72rem;color:var(--slate);margin-top:10px;font-style:italic;">Reference diagram showing all measurement points. Actual patient measurements are recorded in the table above.</p>
+    </div>
+
+    <div style="margin-top:20px;padding:12px 16px;background:var(--lgrey);border-radius:6px;font-family:var(--font-mono);font-size:.65rem;color:var(--slate);letter-spacing:.04em;line-height:1.6;">
+      Job Card ${jobRef} &nbsp;|&nbsp; ${jobDate} &nbsp;|&nbsp; Clinician: ${v('pt_clinician')||'—'} &nbsp;|&nbsp; WC Orthotics &amp; Prosthetics Centre, Pinelands<br>
+      All prescriptions are the responsibility of the issuing Orthotist Prosthetist. Manufacturer to confirm dimensions against measurement chart before proceeding. Contact prescribing clinician if any specification is unclear.
+    </div>
+  </div>`;
+
+  document.getElementById('jobcard-output').innerHTML=html;
+  document.getElementById('jobcard-output').style.display='block';
+  document.getElementById('jobcard-empty').style.display='none';
+  document.getElementById('jobcard-actions').style.display='block';
+  switchTab('jobcard');
+}
+
+// ── DOWNLOAD ──────────────────────────────────────────────────────────────────
+function downloadJobCard(){
+  const name=(v('pt_name')||'patient').replace(/\s+/g,'_').toLowerCase();
+  const ref=v('jc_number')||('JC-'+Date.now().toString().slice(-6));
+  const body=document.getElementById('jobcard-output').innerHTML;
+  const content=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Job Card ${ref}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>body{font-family:'DM Sans',sans-serif;color:#2D2D2D;max-width:960px;margin:30px auto;padding:20px;}
+  .jc-header{background:#1B3A6B;color:white;padding:22px 28px;border-radius:8px 8px 0 0;}
+  .jc-title{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:4px;}
+  .jc-meta{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:#8BADC8;}
+  .jc-body{padding:22px;border:2px solid #1B3A6B;border-top:none;border-radius:0 0 8px 8px;}
+  .jc-section{margin-bottom:18px;border:1px solid #CBD8E6;border-radius:6px;overflow:hidden;}
+  .jc-section-title{background:#1B3A6B;color:white;padding:7px 14px;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;}
+  .jc-section-body{padding:10px 14px;}
+  .jc-row{display:flex;border-bottom:1px solid #EBF2F7;padding:6px 0;}
+  .jc-row:last-child{border-bottom:none;}
+  .jc-key{min-width:200px;font-size:.7rem;font-weight:600;color:#1B3A6B;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;}
+  .jc-val{flex:1;font-size:.83rem;line-height:1.4;}
+  .flag{display:inline-block;padding:3px 8px;border-radius:4px;font-size:.69rem;font-family:'IBM Plex Mono',monospace;font-weight:600;margin:3px;}
+  .flag-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+  .flag-critical{background:#FDEAEA;color:#9B2020;border:1px solid #F5BCBC;}
+  .flag-warning{background:#FFF8E6;color:#C07A00;border:1px solid #F0D88A;}
+  .flag-info{background:#E8F2FA;color:#1B3A6B;border:1px solid #C5D8E8;}
+  .critical-box{background:#FDEAEA;border:2px solid #9B2020;border-radius:6px;padding:12px;margin-bottom:14px;}
+  .critical-box h4{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#9B2020;margin-bottom:4px;}
+  .instructions-block{background:#F0F8FA;border:1.5px solid #1F7A8C;border-radius:6px;padding:14px 18px;margin-top:14px;}
+  .instructions-block h4{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#1F7A8C;margin-bottom:8px;}
+  .instr-item{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #EBF2F7;font-size:.82rem;line-height:1.45;}
+  .instr-item:last-child{border-bottom:none;}
+  .instr-arrow{color:#1F7A8C;font-weight:700;flex-shrink:0;}
+  .diagram-wrap{margin-top:18px;padding:16px;background:#EBF2F7;border-radius:8px;text-align:center;}
+  .diagram-wrap h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#1B3A6B;margin-bottom:12px;}
+  svg{max-width:100%;height:auto;}
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  </style></head><body>${body}</body></html>`;
+  const blob=new Blob([content],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`jobcard_${name}_${ref}.html`;
+  a.click();
+}
+
+// ── COPY TEXT ─────────────────────────────────────────────────────────────────
+function copyJobCardText(){
+  const el=document.getElementById('jobcard-output');
+  const text=el.innerText||el.textContent;
+  navigator.clipboard.writeText(text).then(()=>alert('Job card text copied to clipboard. Paste into an email or document.'));
+}
+</script>
+</body>
+</html>
